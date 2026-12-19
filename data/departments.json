@@ -1,0 +1,101 @@
+[
+  {
+    "id": "general-medicine",
+    "icon": "stethoscope",
+    "nameEn": "General Medicine",
+    "nameHi": "सामान्य चिकित्सा (General Medicine)",
+    "descEn": "Routine fever, diabetes, blood pressure, fatigue, thyroid, and general physician consultations.",
+    "descHi": "सामान्य बुखार, शुगर (मधुमेह), ब्लड प्रेशर, थायरॉइड और सामान्य चिकित्सक परामर्श।",
+    "keywords": ["fever", "cold", "cough", "diabetes", "sugar", "bp", "blood pressure", "hypertension", "thyroid", "weakness", "general", "physician", "checkup", "infection", "malaria", "dengue", "बुखार", "शुगर", "मधुमेह", "खांसी", "बीपी", "सामान्य", "जांच", "कमजोरी"]
+  },
+  {
+    "id": "cardiology",
+    "icon": "heart",
+    "nameEn": "Cardiology (Heart)",
+    "nameHi": "हृदय रोग विभाग (Cardiology)",
+    "descEn": "Heart check-ups, ECG/echo follow-ups, pacemaker, stent/angioplasty routine evaluation.",
+    "descHi": "हृदय जांच, ईसीजी/इको फॉलो-अप, पेसमेकर, स्टेंट/एंजियोप्लास्टी नियमित मूल्यांकन।",
+    "keywords": ["heart", "cardiac", "cardiology", "ecg", "echo", "stent", "angioplasty", "bypass", "pacemaker", "valve", "cholesterol", "palpitation", "chest", "dil", "हृदय", "दिल", "हार्ट", "एंजियोप्लास्टी", "स्टेंट", "बायपास", "ईसीजी"]
+  },
+  {
+    "id": "nephrology",
+    "icon": "droplet",
+    "nameEn": "Nephrology & Urology (Kidney)",
+    "nameHi": "गुर्दा एवं मूत्र रोग (Kidney / Urology)",
+    "descEn": "Kidney stone evaluation, dialysis planning, creatinine follow-up, and urinary care.",
+    "descHi": "गुर्दे की पथरी जांच, डायलिसिस योजना, क्रिएटिनिन फॉलो-अप और मूत्र रोग देखभाल।",
+    "keywords": ["kidney", "renal", "dialysis", "stone", "urology", "prostate", "urine", "creatinine", "nephrology", "gurda", "pathri", "गुर्दा", "किडनी", "डायलिसिस", "पथरी", "पेशाब", "मूत्र"]
+  },
+  {
+    "id": "orthopedics",
+    "icon": "bone",
+    "nameEn": "Orthopedics (Bones & Joints)",
+    "nameHi": "हड्डी एवं जोड़ रोग (Orthopedics)",
+    "descEn": "Knee/hip replacement consultation, joint pain, arthritis, fracture follow-up, spine care.",
+    "descHi": "घुटना/कूल्हा प्रत्यारोपण परामर्श, जोड़ दर्द, गठिया, फ्रैक्चर फॉलो-अप और रीढ़ की देखभाल।",
+    "keywords": ["bone", "joint", "knee", "hip", "arthritis", "fracture", "spine", "back pain", "orthopedic", "ortho", "shoulder", "replacement", "haddi", "ghutna", "हड्डी", "जोड़", "घुटना", "कमर", "गठिया", "फ्रैक्चर", "कूल्हा"]
+  },
+  {
+    "id": "general-surgery",
+    "icon": "scissors",
+    "nameEn": "General Surgery",
+    "nameHi": "सामान्य शल्य चिकित्सा (General Surgery)",
+    "descEn": "Routine surgical consultations for hernia, gallbladder, appendix, piles, and minor procedures.",
+    "descHi": "हर्निया, पित्ताशय की थैली, अपेंडिक्स, बवासीर और छोटी शल्य प्रक्रियाओं के लिए परामर्श।",
+    "keywords": ["surgery", "operation", "hernia", "gallbladder", "gall stone", "appendix", "piles", "fistula", "lump", "cyst", "surgical", "laparoscopic", "op", "सर्जरी", "ऑपरेशन", "हर्निया", "पित्ताशय", "बवासीर", "अपेंडिक्स", "गांठ"]
+  },
+  {
+    "id": "ophthalmology",
+    "icon": "eye",
+    "nameEn": "Ophthalmology (Eye Care)",
+    "nameHi": "नेत्र रोग विभाग (Ophthalmology)",
+    "descEn": "Cataract (motiyabind) screening, glaucoma checks, retina follow-ups, and routine eye exams.",
+    "descHi": "मोतियाबिंद जांच, काला मोतिया (ग्लूकोमा), रेटिना फॉलो-अप और नियमित नेत्र परीक्षण।",
+    "keywords": ["eye", "cataract", "motiyabind", "vision", "glaucoma", "retina", "lens", "glasses", "ophthalmology", "aankh", "आंख", "मोतियाबिंद", "नेत्र", "दृष्टि", "चश्मा", "रेटिना"]
+  },
+  {
+    "id": "gynecology",
+    "icon": "baby",
+    "nameEn": "Obstetrics & Gynecology",
+    "nameHi": "स्त्री एवं प्रसूति रोग (OB-GYN)",
+    "descEn": "Maternal routine check-ups, antenatal care, delivery planning, and women's health visits.",
+    "descHi": "गर्भावस्था नियमित जांच, प्रसव पूर्व देखभाल, डिलीवरी योजना और महिला स्वास्थ्य परामर्श।",
+    "keywords": ["pregnancy", "maternity", "delivery", "gynecology", "gynae", "women", "antenatal", "c-section", "caesarean", "fibroid", "period", "ovary", "uterus", "गर्भ", "प्रसव", "महिला", "स्त्री", "डिलीवरी", "मातृत्व"]
+  },
+  {
+    "id": "oncology",
+    "icon": "ribbon",
+    "nameEn": "Oncology (Cancer Care)",
+    "nameHi": "कैंसर रोग विभाग (Oncology)",
+    "descEn": "Specialist oncology consultation, chemotherapy/radiation schedule planning, biopsy follow-ups.",
+    "descHi": "विशेषज्ञ कैंसर परामर्श, कीमोथेरेपी/रेडिएशन समय-सारणी और बायोप्सी फॉलो-अप।",
+    "keywords": ["cancer", "oncology", "tumor", "chemo", "chemotherapy", "radiation", "biopsy", "lymphoma", "leukemia", "कैंसर", "कीमो", "ट्यूमर", "रेडिएशन", "बायोप्सी"]
+  },
+  {
+    "id": "neurology",
+    "icon": "brain",
+    "nameEn": "Neurology & Brain",
+    "nameHi": "तंत्रिका एवं मस्तिष्क रोग (Neurology)",
+    "descEn": "Migraine, epilepsy follow-up, nerve pain, post-stroke routine rehabilitation review.",
+    "descHi": "माइग्रेन, मिर्गी फॉलो-अप, नसों का दर्द और स्ट्रोक के बाद नियमित पुनर्वास जांच।",
+    "keywords": ["brain", "neuro", "neurology", "migraine", "headache", "epilepsy", "seizure", "nerve", "stroke", "paralysis", "parkinson", "मस्तिष्क", "नस", "माइग्रेन", "मिर्गी", "लकवा", "न्यूरो"]
+  },
+  {
+    "id": "ent",
+    "icon": "ear",
+    "nameEn": "ENT (Ear, Nose & Throat)",
+    "nameHi": "कान, नाक एवं गला (ENT)",
+    "descEn": "Hearing tests, sinus checks, tonsil consultation, voice and throat evaluations.",
+    "descHi": "श्रवण परीक्षण, साइनस जांच, टॉन्सिल परामर्श और आवाज/गले का मूल्यांकन।",
+    "keywords": ["ear", "nose", "throat", "ent", "tonsil", "sinus", "hearing", "voice", "ear pain", "kaan", "naak", "gala", "कान", "नाक", "गला", "टॉन्सिल", "साइनस"]
+  },
+  {
+    "id": "pediatrics",
+    "icon": "smile",
+    "nameEn": "Pediatrics (Child Care)",
+    "nameHi": "शिशु एवं बाल रोग (Pediatrics)",
+    "descEn": "Routine child health check-ups, growth monitoring, vaccination guidance, pediatric follow-ups.",
+    "descHi": "बच्चों की नियमित स्वास्थ्य जांच, विकास निगरानी, टीकाकरण मार्गदर्शन और बाल रोग फॉलो-अप।",
+    "keywords": ["child", "baby", "kid", "pediatric", "pediatrics", "infant", "newborn", "vaccination", "bachcha", "बच्चा", "शिशु", "टीका", "बाल रोग"]
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "new": {
+    "id": "new",
+    "labelEn": "New Consultation (First Visit)",
+    "labelHi": "नया परामर्श (पहली विजिट)",
+    "descEn": "First-time routine OPD visit or new PM-JAY eligibility verification.",
+    "descHi": "पहली बार नियमित ओपीडी विजिट या नया PM-JAY पात्रता सत्यापन।",
+    "items": [
+      { "id": "doc-ayushman-card", "required": true, "category": "identity", "en": "Ayushman Bharat / PM-JAY e-Card (print or digital copy)", "hi": "आयुष्मान भारत / PM-JAY ई-कार्ड (प्रिंट या डिजिटल कॉपी)", "tipEn": "Do not share card OTP with strangers.", "tipHi": "किसी अजनबी के साथ ओटीपी साझा न करें।" },
+      { "id": "doc-photo-id", "required": true, "category": "identity", "en": "Valid Government Photo ID (original + 1 photocopy)", "hi": "वैध सरकारी फोटो पहचान पत्र (मूल + 1 फोटोकॉपी)", "tipEn": "Needed for identity verification at Ayushman Mitra kiosk.", "tipHi": "आयुष्मान मित्र कियोस्क पर पहचान सत्यापन के लिए आवश्यक।" },
+      { "id": "doc-family-doc", "required": true, "category": "identity", "en": "Ration Card / Family ID (if applicable for state family verification)", "hi": "राशन कार्ड / परिवार पहचान पत्र (राज्य सत्यापन हेतु यदि लागू हो)", "tipEn": "Carry photocopy to speed up registration.", "tipHi": "पंजीकरण तेज़ करने के लिए फोटोकॉपी साथ रखें।" },
+      { "id": "doc-phone", "required": true, "category": "contact", "en": "Active Mobile Number (linked for OTP / SMS alerts)", "hi": "सक्रिय मोबाइल नंबर (ओटीपी / एसएमएस सूचना के लिए)", "tipEn": "Bring the phone physically to receive verification OTP.", "tipHi": "सत्यापन ओटीपी प्राप्त करने के लिए मोबाइल साथ रखें।" },
+      { "id": "doc-past-records", "required": false, "category": "medical", "en": "Previous prescriptions, blood/imaging reports (last 6 months)", "hi": "पिछले पर्चे, खून/एक्स-रे/जांच रिपोर्ट (पिछले 6 माह)", "tipEn": "Helps the doctor understand your history quickly.", "tipHi": "डॉक्टर को पूर्व स्थिति समझने में सहायता मिलती है।" },
+      { "id": "doc-med-list", "required": false, "category": "medical", "en": "Written list of current medicines & known allergies", "hi": "वर्तमान दवाओं और किसी एलर्जी की लिखित सूची", "tipEn": "Include photos of medicine strips on your phone if easier.", "tipHi": "चाहें तो दवा की स्ट्रिप की फोटो फोन में रख लें।" }
+    ]
+  },
+  "followup": {
+    "id": "followup",
+    "labelEn": "Follow-Up Visit",
+    "labelHi": "फॉलो-अप विजिट (दोबारा जांच)",
+    "descEn": "Returning to review test results, ongoing care, or post-procedure recovery.",
+    "descHi": "जांच रिपोर्ट दिखाने, चल रहे इलाज या ऑपरेशन के बाद दोबारा जांच हेतु।",
+    "items": [
+      { "id": "doc-prev-opd", "required": true, "category": "medical", "en": "Previous OPD slip / Case sheet / Registration number", "hi": "पिछली ओपीडी पर्ची / केस शीट / पंजीकरण संख्या", "tipEn": "Saves time at the registration counter and connects your file.", "tipHi": "पंजीकरण काउंटर पर समय बचता है और पुरानी फाइल जुड़ती है।" },
+      { "id": "doc-discharge", "required": true, "category": "medical", "en": "Discharge Summary (if hospitalized previously)", "hi": "डिस्चार्ज समरी (यदि पहले अस्पताल में भर्ती हुए थे)", "tipEn": "Carry both original and a photocopy.", "tipHi": "मूल प्रति और एक फोटोकॉपी दोनों रखें।" },
+      { "id": "doc-lab-reports", "required": true, "category": "medical", "en": "Latest lab tests, scans, or diagnostic reports requested by doctor", "hi": "डॉक्टर द्वारा बताई गई नवीनतम जांच रिपोर्ट / स्कैन", "tipEn": "Arrange reports chronologically with latest on top.", "tipHi": "नवीनतम रिपोर्ट सबसे ऊपर रखें।" },
+      { "id": "doc-ayushman-ref", "required": true, "category": "identity", "en": "PM-JAY e-Card + Photo ID (for re-verification if needed)", "hi": "PM-JAY ई-कार्ड + फोटो पहचान पत्र (पुनः सत्यापन हेतु)", "tipEn": "Some follow-up packages may require fresh kiosk check.", "tipHi": "कुछ फॉलो-अप सेवाओं के लिए पुनः कियोस्क जांच हो सकती है।" },
+      { "id": "doc-current-rx", "required": true, "category": "medical", "en": "Current prescription & remaining medicine strips", "hi": "वर्तमान पर्ची और बची हुई दवा की स्ट्रिप", "tipEn": "Helps doctor check exact brand/strength you are taking.", "tipHi": "डॉक्टर को सटीक दवा और खुराक देखने में आसानी होती है।" },
+      { "id": "doc-questions", "required": false, "category": "prep", "en": "Written list of 2–3 questions for the doctor", "hi": "डॉक्टर से पूछने के लिए 2–3 मुख्य सवालों की सूची", "tipEn": "E.g., next review date, diet precautions, warning signs.", "tipHi": "जैसे: अगली तारीख, खान-पान की सावधानी, चेतावनी संकेत।" }
+    ]
+  },
+  "surgery": {
+    "id": "surgery",
+    "labelEn": "Planned Procedure / Admission",
+    "labelHi": "निर्धारित सर्जरी / भर्ती (IPD)",
+    "descEn": "Pre-planned surgery, daycare procedure, or package pre-authorization visit.",
+    "descHi": "पूर्व निर्धारित ऑपरेशन, डेकेयर प्रक्रिया या पैकेज प्री-ऑथराइजेशन विजिट।",
+    "items": [
+      { "id": "doc-surg-card", "required": true, "category": "identity", "en": "PM-JAY e-Card + Original Photo ID (Patient & 1 Attendant)", "hi": "PM-JAY ई-कार्ड + मूल फोटो आईडी (मरीज और 1 परिजन)", "tipEn": "Keep 2 photocopies of each ready for the admission desk.", "tipHi": "भर्ती डेस्क के लिए प्रत्येक की 2 फोटोकॉपी तैयार रखें।" },
+      { "id": "doc-advice-note", "required": true, "category": "medical", "en": "Doctor's written advice / admission recommendation slip", "hi": "डॉक्टर की लिखित सलाह / भर्ती अनुशंसा पर्ची", "tipEn": "Required by Ayushman Mitra to check package eligibility.", "tipHi": "पैकेज पात्रता जांचने के लिए आयुष्मान मित्र को आवश्यक।" },
+      { "id": "doc-preop-reports", "required": true, "category": "medical", "en": "Pre-procedure investigations (blood work, ECG, X-ray, scans)", "hi": "ऑपरेशन से पूर्व की जांचें (ब्लड टेस्ट, ईसीजी, एक्स-रे, स्कैन)", "tipEn": "Confirm validity window (some labs must be recent).", "tipHi": "जांच रिपोर्ट कितनी पुरानी मान्य है, पहले पूछ लें।" },
+      { "id": "doc-preauth-status", "required": true, "category": "admin", "en": "Pre-authorization / package confirmation inquiry at Ayushman Desk", "hi": "आयुष्मान डेस्क पर प्री-ऑथराइजेशन / पैकेज पुष्टि", "tipEn": "Never assume automatic coverage; always ask for written status.", "tipHi": "कवरेज को स्वतः न मानें; हमेशा लिखित स्थिति पूछें।" },
+      { "id": "doc-attendant", "required": false, "category": "prep", "en": "Attendant contact details & basic comfort kit (glasses, charger, water)", "hi": "परिजन का संपर्क नंबर और आवश्यक सामान (चश्मा, चार्जर, पानी)", "tipEn": "Useful if daycare extends into an overnight stay.", "tipHi": "जरूरत पड़ने पर रात रुकने के लिए सहायक।" }
+    ]
+  },
+  "referral": {
+    "id": "referral",
+    "labelEn": "Referral / Diagnostic Transfer",
+    "labelHi": "रेफरल / विशेष जांच ट्रांसफर",
+    "descEn": "Referred from a PHC/CHC or clinic to a specialist empanelled hospital.",
+    "descHi": "प्राथमिक स्वास्थ्य केंद्र (PHC/CHC) से विशेषज्ञ अस्पताल में रेफर।",
+    "items": [
+      { "id": "doc-referral-slip", "required": true, "category": "medical", "en": "Signed referral slip / letter from referring doctor or PHC/CHC", "hi": "रेफर करने वाले डॉक्टर या PHC/CHC का हस्ताक्षरित रेफरल पत्र", "tipEn": "Ensure date, diagnosis/reason, and stamp are clearly visible.", "tipHi": "दिनांक, कारण और मोहर स्पष्ट दिखनी चाहिए।" },
+      { "id": "doc-ref-card", "required": true, "category": "identity", "en": "PM-JAY e-Card + Government Photo ID", "hi": "PM-JAY ई-कार्ड + सरकारी फोटो पहचान पत्र", "tipEn": "Required to verify beneficiary at the receiving hospital.", "tipHi": "नए अस्पताल में लाभार्थी सत्यापन हेतु आवश्यक।" },
+      { "id": "doc-ref-reports", "required": true, "category": "medical", "en": "All test reports & scans done at the referring center", "hi": "रेफरिंग केंद्र पर की गई सभी जांच रिपोर्ट और स्कैन", "tipEn": "Avoids repeat tests and saves waiting time.", "tipHi": "दोबारा जांच से बचाव होता है और समय बचता है।" },
+      { "id": "doc-ref-folder", "required": false, "category": "prep", "en": "Plastic folder with photocopies + active mobile number", "hi": "प्लास्टिक फोल्डर में फोटोकॉपी + सक्रिय मोबाइल नंबर", "tipEn": "Protects originals while moving between hospital counters.", "tipHi": "अस्पताल काउंटरों पर मूल दस्तावेज़ सुरक्षित रहते हैं।" }
+    ]
+  }
+}

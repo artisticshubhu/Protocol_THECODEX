@@ -1,0 +1,90 @@
+[
+  {
+    "step": 1,
+    "id": "registration",
+    "durationEn": "15–30 mins",
+    "durationHi": "15–30 मिनट",
+    "titleEn": "Hospital Registration Counter",
+    "titleHi": "अस्पताल पंजीकरण काउंटर",
+    "summaryEn": "Arrive early (ideally before 09:00 AM for routine OPD). Collect your OPD token or registration slip using your basic ID details.",
+    "summaryHi": "सुबह जल्दी (सामान्य ओपीडी के लिए 09:00 बजे से पहले) पहुंचें। पहचान विवरण से ओपीडी टोकन या पंजीकरण पर्ची प्राप्त करें।",
+    "actionsEn": [
+      "Keep your Government Photo ID & active phone handy.",
+      "Ask specifically for the department queue & room number.",
+      "For follow-ups, show your previous OPD slip number."
+    ],
+    "actionsHi": [
+      "अपना सरकारी फोटो पहचान पत्र और सक्रिय मोबाइल तैयार रखें।",
+      "काउंटर पर अपने विभाग की कतार और कमरा नंबर पूछें।",
+      "फॉलो-अप विजिट में पुरानी ओपीडी पर्ची संख्या अवश्य दिखाएं।"
+    ],
+    "askEn": "\"Which floor and counter is the Ayushman Mitra kiosk located on?\"",
+    "askHi": "\"आयुष्मान मित्र कियोस्क किस मंजिल और किस काउंटर पर है?\""
+  },
+  {
+    "step": 2,
+    "id": "verification",
+    "durationEn": "15–45 mins",
+    "durationHi": "15–45 मिनट",
+    "titleEn": "PM-JAY Verification (Ayushman Mitra Kiosk)",
+    "titleHi": "PM-JAY सत्यापन (आयुष्मान मित्र कियोस्क)",
+    "summaryEn": "Visit the hospital's dedicated Ayushman Mitra desk to confirm beneficiary eligibility, active empanelment, and whether your planned service falls under a covered package.",
+    "summaryHi": "लाभार्थी पात्रता, सक्रिय एम्पैनलमेंट और प्रस्तावित सेवा के पैकेज कवरेज की पुष्टि के लिए आयुष्मान मित्र डेस्क पर जाएं।",
+    "actionsEn": [
+      "Present PM-JAY e-Card and Photo ID (keep photocopies ready).",
+      "Confirm whether pre-authorization is required before any test/procedure.",
+      "Never pay cash without asking for an official receipt and verifying coverage."
+    ],
+    "actionsHi": [
+      "PM-JAY ई-कार्ड और फोटो पहचान पत्र दिखाएं (फोटोकॉपी तैयार रखें)।",
+      "किसी भी जांच या प्रक्रिया से पहले प्री-ऑथराइजेशन की जरूरत पूछें।",
+      "बिना रसीद और कवरेज पुष्टि के कोई भी नकद भुगतान न करें।"
+    ],
+    "askEn": "\"Is my required department/package currently active under PM-JAY here?\"",
+    "askHi": "\"क्या मेरा आवश्यक विभाग/पैकेज यहाँ PM-JAY के अंतर्गत सक्रिय है?\""
+  },
+  {
+    "step": 3,
+    "id": "opd",
+    "durationEn": "30–90 mins",
+    "durationHi": "30–90 मिनट",
+    "titleEn": "OPD Waiting & Preliminary Screening",
+    "titleHi": "ओपीडी प्रतीक्षा और प्रारंभिक जांच",
+    "summaryEn": "Proceed to the assigned department OPD area. Keep your folder organized chronologically while waiting for vitals check (BP, temperature, weight) and your token call.",
+    "summaryHi": "निर्धारित विभाग के ओपीडी क्षेत्र में जाएं। प्रारंभिक जांच (बीपी, तापमान, वजन) और अपनी बारी की प्रतीक्षा के दौरान फाइल क्रम में रखें।",
+    "actionsEn": [
+      "Sort latest reports on top and previous prescriptions behind them.",
+      "Carry drinking water, light snacks (if not fasting), and a phone charger.",
+      "Note down 2–3 main concerns so you don't forget during the visit."
+    ],
+    "actionsHi": [
+      "नवीनतम रिपोर्ट ऊपर और पुराने पर्चे क्रम से नीचे रखें।",
+      "यदि खाली पेट जांच न हो तो पानी और हल्का नाश्ता साथ रखें।",
+      "अपनी 2–3 मुख्य बातें कागज़ पर लिख लें ताकि चर्चा में न छूटें।"
+    ],
+    "askEn": "\"How many tokens are ahead of me, and is fasting needed for any test?\"",
+    "askHi": "\"मेरे आगे कितने टोकन हैं, और क्या किसी जांच के लिए खाली पेट रहना है?\""
+  },
+  {
+    "step": 4,
+    "id": "consultation",
+    "durationEn": "15–30 mins",
+    "durationHi": "15–30 मिनट",
+    "titleEn": "Doctor Consultation & Next Steps",
+    "titleHi": "डॉक्टर परामर्श और अगले कदम",
+    "summaryEn": "Meet the specialist, review your history, understand prescribed tests or medicines, and confirm follow-up dates and generic options (only if the doctor approves).",
+    "summaryHi": "विशेषज्ञ डॉक्टर से मिलें, पुरानी रिपोर्ट दिखाएं, प्रस्तावित जांच/दवाओं को समझें और अगली तारीख व जेनेरिक विकल्प (केवल डॉक्टर की सहमति से) पूछें।",
+    "actionsEn": [
+      "Ask if a generic equivalent is suitable (never substitute on your own).",
+      "Confirm follow-up date, warning signs that require urgent return, and test deadlines.",
+      "Keep a stamped copy of the new OPD slip and update your Readiness Report."
+    ],
+    "actionsHi": [
+      "डॉक्टर से पूछें कि क्या जेनेरिक दवा उपयुक्त है (स्वयं दवा न बदलें)।",
+      "अगली फॉलो-अप तारीख, चेतावनी संकेत और जांच की समय-सीमा स्पष्ट करें।",
+      "नई ओपीडी पर्ची की फोटो/कॉपी सुरक्षित रखें और रिपोर्ट अपडेट करें।"
+    ],
+    "askEn": "\"When should I return for follow-up, and can I ask about a generic option?\"",
+    "askHi": "\"मुझे फॉलो-अप के लिए कब आना चाहिए और क्या जेनेरिक विकल्प उपयुक्त है?\""
+  }
+]

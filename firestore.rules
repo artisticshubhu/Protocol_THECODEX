@@ -1,0 +1,426 @@
+rules_version = '2';
+
+// ===============================================================
+// Ayushman Hospital Visit Readiness — Cloud Firestore Security Rules
+// ===============================================================
+//
+// Prototype ruleset compatible with Cloud Firestore Standard Edition.
+// Review, test with the Firestore Emulator, and harden further before
+// deploying to a broad production audience.
+//
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: /users/{userId}
+// Document ID: Firebase Auth UID (must equal `uid` field)
+// Fields:
+//   - uid: string (required, immutable, == userId) - owner Firebase Auth UID
+//   - displayName: string (required, 1..80) - user display name
+//   - email: string (required, <= 160; empty string allowed for anonymous users) - email address (PII)
+//   - role: string (required, enum: 'beneficiary' | 'caregiver' | 'helpdesk') - app workspace mode
+//   - preferredLang: string (required, enum: 'en' | 'hi') - UI language
+//   - defaultCity: string (optional, <= 60) - preferred city filter
+//   - createdAt: timestamp (required, immutable) - profile creation time
+//   - updatedAt: timestamp (required) - last profile update time
+//
+// Note on `role`:
+//   In this prototype, `role` is a self-selected workspace mode that does NOT
+//   grant cross-user or admin access; all user data remains strictly owner-scoped.
+//   For a multi-staff production help desk, enforce privileged roles via
+//   Firebase Auth custom claims set by a trusted backend (Admin SDK).
+//
+// Subcollection: /users/{userId}/familyMembers/{memberId}
+// Fields:
+//   - name: string (required, 1..60) - family member name
+//   - relation: string (required, 1..40) - relationship to user
+//   - ageGroup: string (optional, <= 30) - age bracket label
+//   - notes: string (optional, <= 200) - short care/prep notes
+//   - createdAt: timestamp (required, immutable) - record creation time
+//
+// Subcollection: /users/{userId}/reports/{reportId}
+// Fields:
+//   - ownerId: string (required, immutable, == userId) - owner Firebase Auth UID
+//   - refCode: string (required, <= 24) - visit readiness reference code
+//   - city: string (required, <= 60) - city name
+//   - careNeed: string (required, <= 200) - care requirement summary
+//   - departmentId: string (required, <= 40) - department identifier
+//   - departmentName: string (required, <= 80) - department display name
+//   - visitType: string (required, enum: 'new' | 'followup' | 'surgery' | 'referral')
+//   - hospitalId: string (required, <= 40) - hospital identifier
+//   - hospitalName: string (required, <= 120) - hospital display name
+//   - hospitalStatus: string (required, enum: 'verified' | 'confirm')
+//   - checklistCompleted: int (required, >= 0, <= checklistTotal, <= 500)
+//   - checklistTotal: int (required, >= 0, <= 500)
+//   - checkedDocIds: list (required, size <= 40) - checked document IDs
+//   - medicines: list (required, size <= 30) - medicine entries (strings or maps)
+//   - readinessScore: number (required, 0..100) - computed readiness percentage
+//   - memberName: string (optional, <= 60) - family member name
+//   - notes: string (optional, <= 500) - optional visit notes
+//   - createdAt: timestamp (required, immutable) - report creation time
+//   - updatedAt: timestamp (required) - last report update time
+//
+// Subcollection: /users/{userId}/reminders/{reminderId}
+// Fields:
+//   - title: string (required, 1..120) - reminder title
+//   - category: string (required, enum: 'document' | 'appointment' | 'hospital_call' | 'medicine')
+//   - dueDate: string (required, <= 40) - due date label/ISO string
+//   - notes: string (optional, <= 300) - optional reminder notes
+//   - completed: bool (required) - completion flag
+//   - createdAt: timestamp (required, immutable) - reminder creation time
+//
+// Subcollection: /users/{userId}/savedHospitals/{hospitalId}
+// Fields:
+//   - hospitalId: string (required, immutable, 1..40) - catalog hospital ID
+//   - hospitalName: string (required, 1..120) - hospital display name
+//   - city: string (required, <= 60) - city name
+//   - status: string (required, enum: 'verified' | 'confirm')
+//   - savedAt: timestamp (required, immutable) - bookmark creation time
+//
+// Subcollection: /users/{userId}/helpdeskQueue/{entryId}
+// Access note: Client MUST save `role: 'helpdesk'` to /users/{userId} before
+//              creating or updating helpdesk queue entries.
+// Fields:
+//   - visitorAlias: string (required, 1..60) - non-PII desk alias/token
+//   - careNeed: string (required, <= 120) - care requirement summary
+//   - visitType: string (required, enum: 'new' | 'followup' | 'surgery' | 'referral')
+//   - departmentName: string (required, <= 80) - department display name
+//   - hospitalName: string (required, <= 120) - hospital display name
+//   - readinessScore: number (required, 0..100) - computed readiness percentage
+//   - status: string (required, enum: 'preparing' | 'ready' | 'printed')
+//   - createdAt: timestamp (required, immutable) - entry creation time
+//   - updatedAt: timestamp (required) - last entry update time
+//
+// Public Read-Only Reference Catalog Collections (non-PII only):
+//   - /catalog_hospitals/{id}
+//   - /catalog_medicines/{id}
+//   - /catalog_faqs/{id}
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Authentication & ownership
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Schema key & immutability helpers
+    function hasOnlyAllowedFields(data, allowedFields) {
+      return data.keys().hasOnly(allowedFields);
+    }
+
+    function hasRequiredFields(data, requiredFields) {
+      return data.keys().hasAll(requiredFields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // String & format validators
+    function isNonEmptyString(value, maxLen) {
+      return value is string && value.size() >= 1 && value.size() <= maxLen;
+    }
+
+    function isStringMax(value, maxLen) {
+      return value is string && value.size() <= maxLen;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) ||
+             (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+             email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Domain enum & numeric validators
+    function isValidRole(role) {
+      return role in ['beneficiary', 'caregiver', 'helpdesk'];
+    }
+
+    function isValidLang(lang) {
+      return lang in ['en', 'hi'];
+    }
+
+    function isValidVisitType(visitType) {
+      return visitType in ['new', 'followup', 'surgery', 'referral'];
+    }
+
+    function isValidHospitalStatus(status) {
+      return status in ['verified', 'confirm'];
+    }
+
+    function isValidReminderCategory(category) {
+      return category in ['document', 'appointment', 'hospital_call', 'medicine'];
+    }
+
+    function isValidQueueStatus(status) {
+      return status in ['preparing', 'ready', 'printed'];
+    }
+
+    function isValidReadinessScore(score) {
+      return score is number && score >= 0 && score <= 100;
+    }
+
+    function isValidList(value, maxSize) {
+      return value is list && value.size() <= maxSize;
+    }
+
+    // Checks that the owner profile exists and is currently in 'helpdesk' mode.
+    // Note: Client must update /users/{userId}.role to 'helpdesk' before creating
+    // or updating entries in /users/{userId}/helpdeskQueue.
+    function hasHelpdeskRole(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId)) &&
+             get(/databases/$(database)/documents/users/$(userId)).data.role == 'helpdesk';
+    }
+
+    // ===============================================================
+    // Domain Validators (called in BOTH create and update rules)
+    // ===============================================================
+
+    function isValidUser(data, userId) {
+      let allowed = [
+        'uid', 'displayName', 'email', 'role', 'preferredLang',
+        'defaultCity', 'createdAt', 'updatedAt'
+      ];
+      let required = [
+        'uid', 'displayName', 'email', 'role', 'preferredLang',
+        'createdAt', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(data, allowed) &&
+             hasRequiredFields(data, required) &&
+             data.uid is string && data.uid == userId &&
+             isNonEmptyString(data.displayName, 80) &&
+             data.email is string && data.email.size() <= 160 &&
+             (data.email.size() == 0 || isValidEmail(data.email)) &&
+             isValidRole(data.role) &&
+             isValidLang(data.preferredLang) &&
+             isOptionalString(data, 'defaultCity', 60) &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp &&
+             data.updatedAt >= data.createdAt;
+    }
+
+    function isValidFamilyMember(data) {
+      let allowed = ['name', 'relation', 'ageGroup', 'notes', 'createdAt'];
+      let required = ['name', 'relation', 'createdAt'];
+      return hasOnlyAllowedFields(data, allowed) &&
+             hasRequiredFields(data, required) &&
+             isNonEmptyString(data.name, 60) &&
+             isNonEmptyString(data.relation, 40) &&
+             isOptionalString(data, 'ageGroup', 30) &&
+             isOptionalString(data, 'notes', 200) &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidReport(data, userId) {
+      let allowed = [
+        'ownerId', 'refCode', 'city', 'careNeed', 'departmentId',
+        'departmentName', 'visitType', 'hospitalId', 'hospitalName',
+        'hospitalStatus', 'checklistCompleted', 'checklistTotal',
+        'checkedDocIds', 'medicines', 'readinessScore',
+        'memberName', 'notes', 'createdAt', 'updatedAt'
+      ];
+      let required = [
+        'ownerId', 'refCode', 'city', 'careNeed', 'departmentId',
+        'departmentName', 'visitType', 'hospitalId', 'hospitalName',
+        'hospitalStatus', 'checklistCompleted', 'checklistTotal',
+        'checkedDocIds', 'medicines', 'readinessScore',
+        'createdAt', 'updatedAt'
+      ];
+      // Note: CEL cannot iterate over lists, so element-level schemas for
+      // `checkedDocIds` and `medicines` are bounded by list size here.
+      // Validate item payloads on a trusted backend if strict item caps are needed.
+      return hasOnlyAllowedFields(data, allowed) &&
+             hasRequiredFields(data, required) &&
+             data.ownerId is string && data.ownerId == userId &&
+             isStringMax(data.refCode, 24) &&
+             isStringMax(data.city, 60) &&
+             isStringMax(data.careNeed, 200) &&
+             isStringMax(data.departmentId, 40) &&
+             isStringMax(data.departmentName, 80) &&
+             isValidVisitType(data.visitType) &&
+             isStringMax(data.hospitalId, 40) &&
+             isStringMax(data.hospitalName, 120) &&
+             isValidHospitalStatus(data.hospitalStatus) &&
+             data.checklistCompleted is int && data.checklistCompleted >= 0 &&
+             data.checklistTotal is int && data.checklistTotal >= 0 &&
+             data.checklistTotal <= 500 &&
+             data.checklistCompleted <= data.checklistTotal &&
+             isValidList(data.checkedDocIds, 40) &&
+             isValidList(data.medicines, 30) &&
+             isValidReadinessScore(data.readinessScore) &&
+             isOptionalString(data, 'memberName', 60) &&
+             isOptionalString(data, 'notes', 500) &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp &&
+             data.updatedAt >= data.createdAt;
+    }
+
+    function isValidReminder(data) {
+      let allowed = ['title', 'category', 'dueDate', 'notes', 'completed', 'createdAt'];
+      let required = ['title', 'category', 'dueDate', 'completed', 'createdAt'];
+      return hasOnlyAllowedFields(data, allowed) &&
+             hasRequiredFields(data, required) &&
+             isNonEmptyString(data.title, 120) &&
+             isValidReminderCategory(data.category) &&
+             isStringMax(data.dueDate, 40) &&
+             isOptionalString(data, 'notes', 300) &&
+             data.completed is bool &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidSavedHospital(data) {
+      let allowed = ['hospitalId', 'hospitalName', 'city', 'status', 'savedAt'];
+      let required = ['hospitalId', 'hospitalName', 'city', 'status', 'savedAt'];
+      return hasOnlyAllowedFields(data, allowed) &&
+             hasRequiredFields(data, required) &&
+             isNonEmptyString(data.hospitalId, 40) &&
+             isNonEmptyString(data.hospitalName, 120) &&
+             isStringMax(data.city, 60) &&
+             isValidHospitalStatus(data.status) &&
+             data.savedAt is timestamp;
+    }
+
+    function isValidHelpdeskEntry(data) {
+      let allowed = [
+        'visitorAlias', 'careNeed', 'visitType', 'departmentName',
+        'hospitalName', 'readinessScore', 'status', 'createdAt', 'updatedAt'
+      ];
+      let required = [
+        'visitorAlias', 'careNeed', 'visitType', 'departmentName',
+        'hospitalName', 'readinessScore', 'status', 'createdAt', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(data, allowed) &&
+             hasRequiredFields(data, required) &&
+             isNonEmptyString(data.visitorAlias, 60) &&
+             isStringMax(data.careNeed, 120) &&
+             isValidVisitType(data.visitType) &&
+             isStringMax(data.departmentName, 80) &&
+             isStringMax(data.hospitalName, 120) &&
+             isValidReadinessScore(data.readinessScore) &&
+             isValidQueueStatus(data.status) &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp &&
+             data.updatedAt >= data.createdAt;
+    }
+
+    // ===============================================================
+    // User-Scoped Collections (Strictly Private to Owner)
+    // ===============================================================
+
+    match /users/{userId} {
+      // Contains PII (`email`): strictly owner-only read.
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUser(request.resource.data, userId);
+      // Allow partial updates only on safe mutable fields; uid, email, and createdAt are immutable.
+      allow update: if isOwner(userId) &&
+                    isValidUser(request.resource.data, userId) &&
+                    request.resource.data.diff(resource.data).affectedKeys()
+                      .hasOnly(['displayName', 'role', 'preferredLang', 'defaultCity', 'updatedAt']) &&
+                    areImmutableFieldsUnchanged(['uid', 'email', 'createdAt']);
+      allow delete: if isOwner(userId);
+
+      // Family members subcollection
+      match /familyMembers/{memberId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidFamilyMember(request.resource.data);
+        allow update: if isOwner(userId) &&
+                      isValidFamilyMember(request.resource.data) &&
+                      areImmutableFieldsUnchanged(['createdAt']);
+        allow delete: if isOwner(userId);
+      }
+
+      // Visit readiness reports subcollection
+      // Supports queries scoped to /users/{uid}/reports with ownerId/createdAt ordering.
+      match /reports/{reportId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidReport(request.resource.data, userId);
+        allow update: if isOwner(userId) &&
+                      isValidReport(request.resource.data, userId) &&
+                      areImmutableFieldsUnchanged(['ownerId', 'createdAt']);
+        allow delete: if isOwner(userId);
+      }
+
+      // Reminders subcollection
+      // Supports queries scoped to /users/{uid}/reminders with completed/dueDate ordering.
+      match /reminders/{reminderId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidReminder(request.resource.data);
+        allow update: if isOwner(userId) &&
+                      isValidReminder(request.resource.data) &&
+                      areImmutableFieldsUnchanged(['createdAt']);
+        allow delete: if isOwner(userId);
+      }
+
+      // Saved hospitals subcollection
+      match /savedHospitals/{hospitalId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidSavedHospital(request.resource.data);
+        allow update: if isOwner(userId) &&
+                      isValidSavedHospital(request.resource.data) &&
+                      areImmutableFieldsUnchanged(['hospitalId', 'savedAt']);
+        allow delete: if isOwner(userId);
+      }
+
+      // Help Desk queue subcollection
+      // Enforces that the owner profile exists and has role == 'helpdesk' on create/update.
+      // Tradeoff: Client must persist role == 'helpdesk' to /users/{userId} before writing here
+      // (adds 1 billable read per write).
+      // Status enum is enforced strictly; transitions remain flexible so staff can reopen entries.
+      match /helpdeskQueue/{entryId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                      hasHelpdeskRole(userId) &&
+                      isValidHelpdeskEntry(request.resource.data);
+        allow update: if isOwner(userId) &&
+                      hasHelpdeskRole(userId) &&
+                      isValidHelpdeskEntry(request.resource.data) &&
+                      areImmutableFieldsUnchanged(['createdAt']);
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // ===============================================================
+    // Public Read-Only Reference Catalog Collections
+    // ===============================================================
+    // Explicitly requested as publicly readable non-PII reference data.
+    // All client writes are denied; manage contents via Admin SDK or Console.
+
+    match /catalog_hospitals/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /catalog_medicines/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /catalog_faqs/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // ===============================================================
+    // Default Deny All Unmatched Paths
+    // ===============================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

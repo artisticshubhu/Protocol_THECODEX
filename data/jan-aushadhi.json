@@ -1,0 +1,134 @@
+[
+  {
+    "id": "ja-lko-01",
+    "name": "PM Bhartiya Jan Aushadhi Kendra — Hazratganj (Sample)",
+    "city": "Lucknow",
+    "address": "Near Civil Hospital Gate 1, Hazratganj, Lucknow",
+    "lat": 26.8515,
+    "lng": 80.9438,
+    "hours": "08:00 AM – 09:00 PM (All Days)",
+    "phone": "0522-555-8011",
+    "stockNote": "Common cardiac, diabetes & chronic care generics"
+  },
+  {
+    "id": "ja-lko-02",
+    "name": "Jan Aushadhi Kendra — Gomti Nagar (Sample)",
+    "city": "Lucknow",
+    "address": "Patrakarpuram Crossing, Gomti Nagar, Lucknow",
+    "lat": 26.8501,
+    "lng": 80.9965,
+    "hours": "08:30 AM – 09:30 PM",
+    "phone": "0522-555-8022",
+    "stockNote": "Generic medicines + surgical consumables"
+  },
+  {
+    "id": "ja-lko-03",
+    "name": "Jan Aushadhi Kendra — Aliganj (Sample)",
+    "city": "Lucknow",
+    "address": "Sector B Main Market, Aliganj, Lucknow",
+    "lat": 26.8850,
+    "lng": 80.9462,
+    "hours": "09:00 AM – 08:30 PM",
+    "phone": "0522-555-8033",
+    "stockNote": "Eye drops, vitamins, maternal supplements"
+  },
+  {
+    "id": "ja-vns-01",
+    "name": "Jan Aushadhi Kendra — Kabir Chaura (Sample)",
+    "city": "Varanasi",
+    "address": "Opposite District Hospital Road, Varanasi",
+    "lat": 25.3170,
+    "lng": 83.0020,
+    "hours": "08:00 AM – 09:00 PM",
+    "phone": "0542-555-8101",
+    "stockNote": "Essential generics & diabetes care"
+  },
+  {
+    "id": "ja-vns-02",
+    "name": "Jan Aushadhi Kendra — Sigra (Sample)",
+    "city": "Varanasi",
+    "address": "Near Vidyapeeth Road, Sigra, Varanasi",
+    "lat": 25.3149,
+    "lng": 82.9899,
+    "hours": "09:00 AM – 09:00 PM",
+    "phone": "0542-555-8102",
+    "stockNote": "Heart, BP, kidney & general generics"
+  },
+  {
+    "id": "ja-jpr-01",
+    "name": "Jan Aushadhi Kendra — JLN Marg (Sample)",
+    "city": "Jaipur",
+    "address": "Gate 2 Campus Plaza, JLN Marg, Jaipur",
+    "lat": 26.8950,
+    "lng": 75.8155,
+    "hours": "08:00 AM – 10:00 PM",
+    "phone": "0141-555-8201",
+    "stockNote": "24×7 emergency counter nearby (confirm stock)"
+  },
+  {
+    "id": "ja-jpr-02",
+    "name": "Jan Aushadhi Kendra — Malviya Nagar (Sample)",
+    "city": "Jaipur",
+    "address": "Sector 4 Market, Malviya Nagar, Jaipur",
+    "lat": 26.8572,
+    "lng": 75.8205,
+    "hours": "09:00 AM – 09:00 PM",
+    "phone": "0141-555-8202",
+    "stockNote": "Chronic care & senior wellness generics"
+  },
+  {
+    "id": "ja-del-01",
+    "name": "Jan Aushadhi Kendra — Central Delhi (Sample)",
+    "city": "Delhi NCR",
+    "address": "Near Minto Road Hospital Complex, New Delhi",
+    "lat": 28.6339,
+    "lng": 77.2248,
+    "hours": "08:00 AM – 10:00 PM",
+    "phone": "011-5558-8301",
+    "stockNote": "Wide range of NLEM generic formulations"
+  },
+  {
+    "id": "ja-del-02",
+    "name": "Jan Aushadhi Kendra — Saket (Sample)",
+    "city": "Delhi NCR",
+    "address": "Press Enclave Road, Saket, New Delhi",
+    "lat": 28.5268,
+    "lng": 77.2110,
+    "hours": "08:30 AM – 09:30 PM",
+    "phone": "011-5558-8302",
+    "stockNote": "Cardiac, renal, endocrine generics"
+  },
+  {
+    "id": "ja-pat-01",
+    "name": "Jan Aushadhi Kendra — Ashok Rajpath (Sample)",
+    "city": "Patna",
+    "address": "Near Teaching Hospital Gate, Patna",
+    "lat": 25.6175,
+    "lng": 85.1540,
+    "hours": "08:00 AM – 09:00 PM",
+    "phone": "0612-555-8401",
+    "stockNote": "General, orthopedic & pediatric generics"
+  },
+  {
+    "id": "ja-bpl-01",
+    "name": "Jan Aushadhi Kendra — Saket Nagar (Sample)",
+    "city": "Bhopal",
+    "address": "Main Hospital Circle, Saket Nagar, Bhopal",
+    "lat": 23.2089,
+    "lng": 77.4545,
+    "hours": "08:30 AM – 09:00 PM",
+    "phone": "0755-555-8501",
+    "stockNote": "Common OPD & chronic generics"
+  },
+  {
+    "id": "ja-pun-01",
+    "name": "Jan Aushadhi Kendra — Shivajinagar (Sample)",
+    "city": "Pune",
+    "address": "Near District Medical Gate, Shivajinagar, Pune",
+    "lat": 18.5285,
+    "lng": 73.8501,
+    "hours": "08:30 AM – 09:30 PM",
+    "phone": "020-5558-8601",
+    "stockNote": "Diabetes, BP, eye care & general generics"
+  }
+]

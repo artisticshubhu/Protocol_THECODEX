@@ -1,0 +1,58 @@
+[
+  {
+    "id": "faq-1",
+    "qEn": "What is Ayushman Bharat PM-JAY?",
+    "qHi": "आयुष्मान भारत PM-JAY क्या है?",
+    "aEn": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (PM-JAY) is a public health assurance scheme providing eligible families access to secondary and tertiary inpatient care at empanelled public and private hospitals. Always verify your family's current eligibility and live empanelment via official portals or helpline 14555.",
+    "aHi": "आयुष्मान भारत प्रधानमंत्री जन आरोग्य योजना (PM-JAY) एक सार्वजनिक स्वास्थ्य बीमा योजना है जो पात्र परिवारों को सूचीबद्ध (एम्पैनल्ड) सरकारी और निजी अस्पतालों में उपचार सुविधा देती है। अपनी पात्रता और अस्पताल सूची की पुष्टि हमेशा आधिकारिक पोर्टल या हेल्पलाइन 14555 पर करें।"
+  },
+  {
+    "id": "faq-2",
+    "qEn": "How do I check if a hospital is really empanelled?",
+    "qHi": "मैं कैसे जांचूं कि अस्पताल वास्तव में सूचीबद्ध (Empanelled) है?",
+    "aEn": "Our prototype uses sample/fictional data with dates like 'PM-JAY verified — 25 Aug 2026' or 'Confirm before visit'. Before travelling, confirm directly on the official PM-JAY hospital locator (hospitals.pmjay.gov.in), call the hospital Ayushman Mitra desk, or call the toll-free helpline 14555.",
+    "aHi": "यह प्रोटोटाइप सैंपल/काल्पनिक डेटा का उपयोग करता है। यात्रा से पहले आधिकारिक पोर्टल (hospitals.pmjay.gov.in), अस्पताल के आयुष्मान मित्र डेस्क, या टोल-फ्री नंबर 14555 पर पुष्टि अवश्य करें।"
+  },
+  {
+    "id": "faq-3",
+    "qEn": "What documents should I carry for a routine or follow-up visit?",
+    "qHi": "नियमित या फॉलो-अप विजिट के लिए कौन से दस्तावेज़ साथ ले जाने चाहिए?",
+    "aEn": "Carry your PM-JAY e-Card, a valid Government Photo ID (original + photocopy), your active mobile number, and medical records. For follow-up visits, add your previous OPD slip, discharge summary (if hospitalized), latest test reports, and current medicine strips.",
+    "aHi": "अपना PM-JAY ई-कार्ड, वैध सरकारी फोटो पहचान पत्र (मूल + फोटोकॉपी), सक्रिय मोबाइल नंबर और मेडिकल रिकॉर्ड ले जाएं। फॉलो-अप विजिट के लिए पिछली ओपीडी पर्ची, डिस्चार्ज समरी, नवीनतम जांच रिपोर्ट और वर्तमान दवा की स्ट्रिप साथ रखें।"
+  },
+  {
+    "id": "faq-4",
+    "qEn": "Does this app tell me if my treatment is guaranteed free?",
+    "qHi": "क्या यह ऐप गारंटी देता है कि मेरा इलाज मुफ्त होगा?",
+    "aEn": "No. This tool only helps you prepare for your hospital visit. Final eligibility, package availability, pre-authorization, and coverage decisions are made solely by the empanelled hospital's Ayushman Mitra desk and official PM-JAY authorities.",
+    "aHi": "नहीं। यह ऐप केवल अस्पताल विजिट की तैयारी में मदद करता है। अंतिम पात्रता, पैकेज उपलब्धता, प्री-ऑथराइजेशन और कवरेज का निर्णय केवल अस्पताल का आयुष्मान मित्र डेस्क और आधिकारिक PM-JAY प्राधिकरण करते हैं।"
+  },
+  {
+    "id": "faq-5",
+    "qEn": "Can I switch a branded medicine to a cheaper generic medicine myself?",
+    "qHi": "क्या मैं अपनी ब्रांडेड दवा को खुद सस्ती जेनेरिक दवा से बदल सकता हूँ?",
+    "aEn": "Never substitute medicines on your own. Price comparisons shown here are indicative example values for awareness only. Always ask your treating doctor or a qualified pharmacist before changing any medicine, brand, or dosage.",
+    "aHi": "दवा कभी भी स्वयं न बदलें। यहाँ दिखाए गए दाम केवल जागरूकता के लिए सांकेतिक उदाहरण हैं। कोई भी दवा, ब्रांड या खुराक बदलने से पहले हमेशा अपने डॉक्टर या योग्य फार्मासिस्ट से सलाह लें।"
+  },
+  {
+    "id": "faq-6",
+    "qEn": "What is a Jan Aushadhi Kendra?",
+    "qHi": "जन औषधि केंद्र क्या होता है?",
+    "aEn": "Pradhan Mantri Bhartiya Jan Aushadhi Kendras (PMBJK) are government-supported pharmacies providing quality-assured generic medicines at affordable prices. Our Jan Aushadhi Finder shows sample locations near your selected city.",
+    "aHi": "प्रधानमंत्री भारतीय जन औषधि केंद्र (PMBJK) सरकार समर्थित मेडिकल स्टोर हैं जो किफायती दामों पर गुणवत्ता-प्रमाणित जेनेरिक दवाएं उपलब्ध कराते हैं। हमारा जन औषधि खोजकर्ता आपके चुने शहर के नजदीकी सैंपल केंद्र दिखाता है।"
+  },
+  {
+    "id": "faq-7",
+    "qEn": "What should I do in a medical emergency?",
+    "qHi": "मेडिकल इमरजेंसी में क्या करना चाहिए?",
+    "aEn": "Do NOT use this website for emergencies or life-threatening symptoms (such as chest pain, severe bleeding, difficulty breathing, or sudden stroke signs). Call 108 or 112 immediately or go to the nearest emergency department.",
+    "aHi": "आपातकालीन या जानलेवा स्थिति (जैसे सीने में दर्द, गंभीर रक्तस्राव, सांस लेने में तकलीफ या अचानक लकवा के लक्षण) में इस वेबसाइट का उपयोग न करें। तुरंत 108 या 112 पर कॉल करें या निकटतम आपातकालीन विभाग जाएं।"
+  },
+  {
+    "id": "faq-8",
+    "qEn": "What is the official toll-free PM-JAY helpline?",
+    "qHi": "आधिकारिक टोल-फ्री PM-JAY हेल्पलाइन नंबर क्या है?",
+    "aEn": "The national toll-free helpline for Ayushman Bharat PM-JAY is 14555 (available in multiple Indian languages). For general health emergencies, dial 108 or 112.",
+    "aHi": "आयुष्मान भारत PM-JAY की राष्ट्रीय टोल-फ्री हेल्पलाइन 14555 है (कई भारतीय भाषाओं में उपलब्ध)। मेडिकल आपातकाल के लिए 108 या 112 डायल करें।"
+  }
+]
