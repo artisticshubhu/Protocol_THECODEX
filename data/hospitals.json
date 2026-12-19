@@ -17,7 +17,17 @@
     "deskLocation": "Ground Floor, Gate 2, Counter B",
     "opdHours": "Mon–Sat, 08:30 AM – 02:00 PM",
     "phone": "0522-555-0101",
-    "specialties": ["general-medicine", "cardiology", "nephrology", "general-surgery", "orthopedics", "ophthalmology", "gynecology", "pediatrics", "ent"],
+    "specialties": [
+      "general-medicine",
+      "cardiology",
+      "nephrology",
+      "general-surgery",
+      "orthopedics",
+      "ophthalmology",
+      "gynecology",
+      "pediatrics",
+      "ent"
+    ],
     "bedCount": 420
   },
   {
@@ -38,7 +48,13 @@
     "deskLocation": "Lobby Atrium, Desk 4",
     "opdHours": "Mon–Sat, 09:00 AM – 05:00 PM",
     "phone": "0522-555-0148",
-    "specialties": ["cardiology", "nephrology", "general-surgery", "orthopedics", "neurology"],
+    "specialties": [
+      "cardiology",
+      "nephrology",
+      "general-surgery",
+      "orthopedics",
+      "neurology"
+    ],
     "bedCount": 210
   },
   {
@@ -59,7 +75,12 @@
     "deskLocation": "Ask at Main Reception",
     "opdHours": "Mon–Sat, 09:30 AM – 04:00 PM",
     "phone": "0522-555-0193",
-    "specialties": ["ophthalmology", "general-medicine", "ent", "gynecology"],
+    "specialties": [
+      "ophthalmology",
+      "general-medicine",
+      "ent",
+      "gynecology"
+    ],
     "bedCount": 75
   },
   {
@@ -80,7 +101,13 @@
     "deskLocation": "Block A, Room 104",
     "opdHours": "Mon–Fri, 08:30 AM – 03:30 PM",
     "phone": "0522-555-0215",
-    "specialties": ["oncology", "general-surgery", "gynecology", "general-medicine", "neurology"],
+    "specialties": [
+      "oncology",
+      "general-surgery",
+      "gynecology",
+      "general-medicine",
+      "neurology"
+    ],
     "bedCount": 310
   },
   {
@@ -101,7 +128,12 @@
     "deskLocation": "Front Office Counter",
     "opdHours": "Mon–Sat, 10:00 AM – 06:00 PM",
     "phone": "0522-555-0289",
-    "specialties": ["orthopedics", "nephrology", "general-surgery", "pediatrics"],
+    "specialties": [
+      "orthopedics",
+      "nephrology",
+      "general-surgery",
+      "pediatrics"
+    ],
     "bedCount": 90
   },
   {
@@ -122,7 +154,16 @@
     "deskLocation": "OPD Hall 1, Ayushman Window",
     "opdHours": "Mon–Sat, 08:00 AM – 02:00 PM",
     "phone": "0542-555-0112",
-    "specialties": ["general-medicine", "general-surgery", "orthopedics", "cardiology", "gynecology", "pediatrics", "ophthalmology", "ent"],
+    "specialties": [
+      "general-medicine",
+      "general-surgery",
+      "orthopedics",
+      "cardiology",
+      "gynecology",
+      "pediatrics",
+      "ophthalmology",
+      "ent"
+    ],
     "bedCount": 360
   },
   {
@@ -143,7 +184,13 @@
     "deskLocation": "Ground Floor, Wing B",
     "opdHours": "Mon–Sat, 09:00 AM – 05:00 PM",
     "phone": "0542-555-0174",
-    "specialties": ["nephrology", "cardiology", "general-surgery", "oncology", "neurology"],
+    "specialties": [
+      "nephrology",
+      "cardiology",
+      "general-surgery",
+      "oncology",
+      "neurology"
+    ],
     "bedCount": 180
   },
   {
@@ -164,7 +211,12 @@
     "deskLocation": "Main Help Counter",
     "opdHours": "Mon–Sat, 09:30 AM – 04:30 PM",
     "phone": "0542-555-0244",
-    "specialties": ["ophthalmology", "general-medicine", "orthopedics", "pediatrics"],
+    "specialties": [
+      "ophthalmology",
+      "general-medicine",
+      "orthopedics",
+      "pediatrics"
+    ],
     "bedCount": 60
   },
   {
@@ -185,7 +237,19 @@
     "deskLocation": "Dhanwantari Block, Gate 1",
     "opdHours": "Mon–Sat, 08:30 AM – 02:30 PM",
     "phone": "0141-555-0105",
-    "specialties": ["general-medicine", "cardiology", "nephrology", "general-surgery", "orthopedics", "oncology", "neurology", "gynecology", "pediatrics", "ophthalmology", "ent"],
+    "specialties": [
+      "general-medicine",
+      "cardiology",
+      "nephrology",
+      "general-surgery",
+      "orthopedics",
+      "oncology",
+      "neurology",
+      "gynecology",
+      "pediatrics",
+      "ophthalmology",
+      "ent"
+    ],
     "bedCount": 520
   },
   {
@@ -206,7 +270,13 @@
     "deskLocation": "Atrium Desk 2",
     "opdHours": "Mon–Sat, 09:00 AM – 06:00 PM",
     "phone": "0141-555-0166",
-    "specialties": ["cardiology", "general-surgery", "orthopedics", "nephrology", "gynecology"],
+    "specialties": [
+      "cardiology",
+      "general-surgery",
+      "orthopedics",
+      "nephrology",
+      "gynecology"
+    ],
     "bedCount": 195
   },
   {
@@ -227,7 +297,12 @@
     "deskLocation": "Reception Desk",
     "opdHours": "Mon–Sat, 10:00 AM – 05:00 PM",
     "phone": "0141-555-0291",
-    "specialties": ["general-medicine", "ophthalmology", "ent", "pediatrics"],
+    "specialties": [
+      "general-medicine",
+      "ophthalmology",
+      "ent",
+      "pediatrics"
+    ],
     "bedCount": 55
   },
   {
@@ -248,7 +323,19 @@
     "deskLocation": "New OPD Block, Counter 1–3",
     "opdHours": "Mon–Sat, 08:00 AM – 02:00 PM",
     "phone": "011-5550-0102",
-    "specialties": ["general-medicine", "cardiology", "nephrology", "general-surgery", "orthopedics", "oncology", "neurology", "ophthalmology", "gynecology", "ent", "pediatrics"],
+    "specialties": [
+      "general-medicine",
+      "cardiology",
+      "nephrology",
+      "general-surgery",
+      "orthopedics",
+      "oncology",
+      "neurology",
+      "ophthalmology",
+      "gynecology",
+      "ent",
+      "pediatrics"
+    ],
     "bedCount": 680
   },
   {
@@ -269,7 +356,14 @@
     "deskLocation": "Tower B, First Floor",
     "opdHours": "Mon–Sat, 09:00 AM – 05:30 PM",
     "phone": "011-5550-0188",
-    "specialties": ["cardiology", "nephrology", "oncology", "orthopedics", "neurology", "general-surgery"],
+    "specialties": [
+      "cardiology",
+      "nephrology",
+      "oncology",
+      "orthopedics",
+      "neurology",
+      "general-surgery"
+    ],
     "bedCount": 260
   },
   {
@@ -280,7 +374,7 @@
     "area": "Sector 10, Dwarka",
     "type": "Private",
     "lat": 28.5823,
-    "lng": 77.0500,
+    "lng": 77.05,
     "status": "confirm",
     "statusLabel": "Confirm before visit",
     "statusLabelHi": "विजिट से पहले पुष्टि करें",
@@ -290,7 +384,13 @@
     "deskLocation": "Enquiry Window",
     "opdHours": "Mon–Sat, 09:30 AM – 05:00 PM",
     "phone": "011-5550-0277",
-    "specialties": ["general-medicine", "ophthalmology", "gynecology", "ent", "pediatrics"],
+    "specialties": [
+      "general-medicine",
+      "ophthalmology",
+      "gynecology",
+      "ent",
+      "pediatrics"
+    ],
     "bedCount": 80
   },
   {
@@ -311,7 +411,17 @@
     "deskLocation": "Central OPD Hall, Gate 3",
     "opdHours": "Mon–Sat, 08:30 AM – 02:00 PM",
     "phone": "0612-555-0133",
-    "specialties": ["general-medicine", "general-surgery", "orthopedics", "cardiology", "nephrology", "gynecology", "pediatrics", "ophthalmology", "ent"],
+    "specialties": [
+      "general-medicine",
+      "general-surgery",
+      "orthopedics",
+      "cardiology",
+      "nephrology",
+      "gynecology",
+      "pediatrics",
+      "ophthalmology",
+      "ent"
+    ],
     "bedCount": 490
   },
   {
@@ -321,8 +431,8 @@
     "city": "Patna",
     "area": "Boring Road, Patna",
     "type": "Private",
-    "lat": 25.6140,
-    "lng": 85.1180,
+    "lat": 25.614,
+    "lng": 85.118,
     "status": "confirm",
     "statusLabel": "Confirm before visit",
     "statusLabelHi": "विजिट से पहले पुष्टि करें",
@@ -332,7 +442,12 @@
     "deskLocation": "Ground Floor Help Desk",
     "opdHours": "Mon–Sat, 09:00 AM – 05:00 PM",
     "phone": "0612-555-0221",
-    "specialties": ["cardiology", "oncology", "general-surgery", "neurology"],
+    "specialties": [
+      "cardiology",
+      "oncology",
+      "general-surgery",
+      "neurology"
+    ],
     "bedCount": 140
   },
   {
@@ -353,7 +468,19 @@
     "deskLocation": "Ayushman Mitra Kiosk, Wing A",
     "opdHours": "Mon–Sat, 08:30 AM – 02:30 PM",
     "phone": "0755-555-0140",
-    "specialties": ["general-medicine", "cardiology", "nephrology", "general-surgery", "orthopedics", "oncology", "neurology", "gynecology", "pediatrics", "ophthalmology", "ent"],
+    "specialties": [
+      "general-medicine",
+      "cardiology",
+      "nephrology",
+      "general-surgery",
+      "orthopedics",
+      "oncology",
+      "neurology",
+      "gynecology",
+      "pediatrics",
+      "ophthalmology",
+      "ent"
+    ],
     "bedCount": 460
   },
   {
@@ -374,7 +501,12 @@
     "deskLocation": "Front Desk",
     "opdHours": "Mon–Sat, 09:30 AM – 05:30 PM",
     "phone": "0755-555-0255",
-    "specialties": ["orthopedics", "general-surgery", "nephrology", "general-medicine"],
+    "specialties": [
+      "orthopedics",
+      "general-surgery",
+      "nephrology",
+      "general-medicine"
+    ],
     "bedCount": 115
   },
   {
@@ -395,7 +527,17 @@
     "deskLocation": "Building 1, Ground Floor",
     "opdHours": "Mon–Sat, 08:30 AM – 03:00 PM",
     "phone": "020-5550-0118",
-    "specialties": ["general-medicine", "cardiology", "nephrology", "general-surgery", "orthopedics", "ophthalmology", "gynecology", "pediatrics", "ent"],
+    "specialties": [
+      "general-medicine",
+      "cardiology",
+      "nephrology",
+      "general-surgery",
+      "orthopedics",
+      "ophthalmology",
+      "gynecology",
+      "pediatrics",
+      "ent"
+    ],
     "bedCount": 400
   },
   {
@@ -416,7 +558,123 @@
     "deskLocation": "Help Desk Lobby",
     "opdHours": "Mon–Sat, 09:00 AM – 05:30 PM",
     "phone": "020-5550-0263",
-    "specialties": ["cardiology", "neurology", "oncology", "general-surgery"],
+    "specialties": [
+      "cardiology",
+      "neurology",
+      "oncology",
+      "general-surgery"
+    ],
     "bedCount": 165
+  },
+  {
+    "id": "hsp-vja-01",
+    "name": "Krishna Delta Government General Hospital (Sample)",
+    "nameHi": "कृष्णा डेल्टा सरकारी सामान्य अस्पताल (सैंपल)",
+    "city": "Vijayawada",
+    "area": "Governorpet, Vijayawada",
+    "type": "Public",
+    "lat": 16.512,
+    "lng": 80.618,
+    "status": "verified",
+    "statusLabel": "PM-JAY verified — 02 Sep 2026",
+    "statusLabelHi": "PM-JAY सत्यापित — 02 सितंबर 2026",
+    "verifiedDate": "2026-09-02",
+    "sourceNote": "Sample fictional record — confirm live status on hospitals.pmjay.gov.in",
+    "ayushmanDesk": true,
+    "deskLocation": "Ground Floor, Main Entrance, Counter A",
+    "opdHours": "Mon–Sat, 08:30 AM – 02:00 PM",
+    "phone": "0866-555-0201",
+    "specialties": [
+      "general-medicine",
+      "cardiology",
+      "nephrology",
+      "orthopedics",
+      "general-surgery",
+      "ophthalmology",
+      "gynecology",
+      "pediatrics",
+      "ent"
+    ],
+    "bedCount": 500
+  },
+  {
+    "id": "hsp-vja-02",
+    "name": "Amaravati Heart & Kidney Care Center (Sample)",
+    "nameHi": "अमरावती हृदय एवं किडनी केयर सेंटर (सैंपल)",
+    "city": "Vijayawada",
+    "area": "Benz Circle, Vijayawada",
+    "type": "Private",
+    "lat": 16.501,
+    "lng": 80.659,
+    "status": "confirm",
+    "statusLabel": "Confirm before visit",
+    "statusLabelHi": "विजिट से पहले पुष्टि करें",
+    "sourceNote": "Sample fictional record — confirm live status on hospitals.pmjay.gov.in",
+    "ayushmanDesk": true,
+    "deskLocation": "Lobby, Desk 2",
+    "opdHours": "Mon–Sat, 09:00 AM – 05:00 PM",
+    "phone": "0866-555-0248",
+    "specialties": [
+      "cardiology",
+      "nephrology",
+      "general-medicine",
+      "neurology"
+    ],
+    "bedCount": 180
+  },
+  {
+    "id": "hsp-gnt-01",
+    "name": "Guntur Lotus Multi-Specialty Hospital (Sample)",
+    "nameHi": "गुंटूर लोटस मल्टी-स्पेशलिटी अस्पताल (सैंपल)",
+    "city": "Guntur",
+    "area": "Brodipet, Guntur",
+    "type": "Private",
+    "lat": 16.3008,
+    "lng": 80.4428,
+    "status": "verified",
+    "statusLabel": "PM-JAY verified — 29 Aug 2026",
+    "statusLabelHi": "PM-JAY सत्यापित — 29 अगस्त 2026",
+    "verifiedDate": "2026-08-29",
+    "sourceNote": "Sample fictional record — confirm live status on hospitals.pmjay.gov.in",
+    "ayushmanDesk": true,
+    "deskLocation": "Ground Floor, Desk 3",
+    "opdHours": "Mon–Sat, 09:00 AM – 04:30 PM",
+    "phone": "0863-555-0311",
+    "specialties": [
+      "general-medicine",
+      "general-surgery",
+      "orthopedics",
+      "oncology",
+      "gynecology",
+      "pediatrics",
+      "ophthalmology"
+    ],
+    "bedCount": 240
+  },
+  {
+    "id": "hsp-gnt-02",
+    "name": "Mangalagiri Community Care Hospital (Sample)",
+    "nameHi": "मंगलगिरि कम्युनिटी केयर अस्पताल (सैंपल)",
+    "city": "Guntur",
+    "area": "Mangalagiri, Guntur district",
+    "type": "Public",
+    "lat": 16.43,
+    "lng": 80.56,
+    "status": "confirm",
+    "statusLabel": "Confirm before visit",
+    "statusLabelHi": "विजिट से पहले पुष्टि करें",
+    "sourceNote": "Sample fictional record — confirm live status on hospitals.pmjay.gov.in",
+    "ayushmanDesk": true,
+    "deskLocation": "Registration Hall, Counter C",
+    "opdHours": "Mon–Sat, 08:00 AM – 01:30 PM",
+    "phone": "0863-555-0342",
+    "specialties": [
+      "general-medicine",
+      "general-surgery",
+      "gynecology",
+      "pediatrics",
+      "ent"
+    ],
+    "bedCount": 120
   }
 ]

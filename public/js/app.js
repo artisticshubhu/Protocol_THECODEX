@@ -56,18 +56,26 @@ window.setLang=l=>{S.lang=l;localStorage.ayl=l;document.documentElement.lang=l;r
 
 
 /* ---------- Auto location ---------- */
-function locBar(){const st=S.locState,ok=st==='ok';return `<div class="loc ${ok?'ok':''}">📍 <span>${ok?X('Location detected: ','स्थान मिल गया: ')+'<b>'+esc(S.near.c)+'</b>'+(S.near.d>100?X(' (no sample hospitals within 100 km, please pick a city)',' (100 किमी में कोई सैंपल अस्पताल नहीं, शहर चुनें)'):''):st==='denied'?X('Location is off. Allow access or choose a city.','लोकेशन बंद है। अनुमति दें या शहर चुनें।'):X('Detecting your location…','आपका स्थान खोज रहे हैं…')}</span><button class="btn sm alt" onclick="detectLoc(1)">${X('Detect again','फिर खोजें')}</button></div>`}
+function locBar(){const st=S.locState,n=S.near,ok=st==='ok',inR=ok&&n.d<=100;
+ const msg=ok?`${X('You are in','आप यहाँ हैं')}: <b>${esc(S.place||X('your area','आपका क्षेत्र'))}</b>. `+(inR?`${X('Showing hospitals near','अस्पताल दिखा रहे हैं:')} <b>${esc(n.c)}</b>.`:`${X('No sample hospitals within 100 km. Nearest covered city is','100 किमी में कोई सैंपल अस्पताल नहीं। निकटतम शहर:')} <b>${esc(n.c)}</b> (${Math.round(n.d)} km). ${X('Choose a city to continue.','आगे बढ़ने के लिए शहर चुनें।')}`):st==='denied'?X('Location is off. Allow access or choose a city.','लोकेशन बंद है। अनुमति दें या शहर चुनें।'):X('Detecting your location…','आपका स्थान खोज रहे हैं…');
+ return `<div class="loc ${inR?'ok':''}">📍 <span>${msg}</span><button class="btn sm alt" onclick="detectLoc(1)">${X('Detect again','फिर खोजें')}</button></div>`}
 window.detectLoc=manual=>{
   if(!navigator.geolocation){S.locState='denied';return}
   S.locState='busy';
   navigator.geolocation.getCurrentPosition(async p=>{
     S.geo={lat:p.coords.latitude,lng:p.coords.longitude};let b=null;
     for(const h of S.D.hospitals){const d=dist(S.geo.lat,S.geo.lng,h.lat,h.lng);if(!b||d<b.d)b={d,c:h.city}}
-    S.near=b;S.locState='ok';if(b.d<=100){S.P.city=b.c;S.jc=b.c}
+    S.near=b;S.place='';
+    try{const ac=new AbortController();setTimeout(()=>ac.abort(),5000);
+      const j=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=12&lat=${S.geo.lat}&lon=${S.geo.lng}&accept-language=${S.lang==='hi'?'hi':'en'}`,{signal:ac.signal})).json();
+      const a=j.address||{};S.place=[a.suburb||a.village||a.town||a.city||a.county,a.state].filter(Boolean).join(', ')}catch(e){}
+    S.locState='ok';
+    if(b.d<=100){S.P.city=b.c;S.jc=b.c}else{S.P.city='';S.jc=null}
     if($('#n'))S.P.need=$('#n').value;if($('#m'))S.P.member=$('#m').value;
-    if(S.step===2&&S.P.dept)await loadH();render();if(manual)toast(X('Location updated','स्थान अपडेट हुआ'));
+    if(S.step===2&&S.P.dept&&S.P.city)await loadH();render();if(manual)toast(X('Location updated','स्थान अपडेट हुआ'));
   },()=>{S.locState='denied';if(S.user)render()},{timeout:10000,maximumAge:600000});
 };
+
 /* ---------- Shell ---------- */
 function render(){
   if(S.map){S.map.remove();S.map=null}
@@ -92,7 +100,7 @@ function vPlan(){const st=S.step,P=S.P;
  const path=`<div class="path" role="tablist">${t('steps').map((n,i)=>`<button class="${i<st?'done':i===st?'cur':''}" ${i>st?'disabled':''} onclick="S.step=${i};render()">${n}</button>`).join('')}</div>`;
  let b='';
  if(st===0)b=`<div class="hero">${ILL}<h1>${X('Prepare for your hospital visit','अपनी अस्पताल विजिट की तैयारी करें')}</h1><p>${X('Tell us what care you need. We suggest a department, shortlist PM-JAY hospitals and build your checklist.','बताइए कौन सी सेवा चाहिए। हम विभाग सुझाएंगे, PM-JAY अस्पताल दिखाएंगे और सूची बनाएंगे।')}</p><div class="stats"><div><b>${S.D.hospitals.length}</b>${X('hospitals','अस्पताल')}</div><div><b>${cities().length}</b>${X('cities','शहर')}</div><div><b>${S.D.medicines.length}</b>${X('medicines','दवाइयाँ')}</div><div><b>${S.D['jan-aushadhi'].length}</b>${X('Jan Aushadhi','जन औषधि')}</div></div></div>
-  ${locBar()}<div class="card"><label for="c">${X('Your city','आपका शहर')}</label><select id="c">${cityOpts(P.city)}</select>
+  ${locBar()}<div class="card"><label for="c">${X('Your city','आपका शहर')}</label><select id="c"><option value="">${X('Select city','शहर चुनें')}</option>${cityOpts(P.city)}</select>
   <label for="n">${X('What care do you need? (e.g. knee pain, cataract, sugar check-up)','आपको क्या इलाज चाहिए? (जैसे घुटना दर्द, मोतियाबिंद, शुगर जांच)')}</label><textarea id="n" rows="2" maxlength="200">${esc(P.need)}</textarea>
   <label>${X('Visit type','विजिट का प्रकार')}</label><div class="grid">${Object.values(S.D['checklist-rules']).map(v=>`<label class="ck ${P.visit===v.id?'on':''}" style="margin:0"><input type="radio" name="vt" value="${v.id}" ${P.visit===v.id?'checked':''}><span><b>${pk(v,'label')}</b><br><span class="mu">${pk(v,'desc')}</span></span></label>`).join('')}</div>
   <label for="m">${X('For whom? (optional)','किसके लिए? (वैकल्पिक)')}</label><input id="m" maxlength="60" value="${esc(P.member)}">
@@ -114,7 +122,7 @@ function vPlan(){const st=S.step,P=S.P;
  if(st===2&&S.hosps.length)mapInit(S.hosps.map(h=>({lat:h.lat,lng:h.lng,n:pk(h,'name'),s:pk(h,'statusLabel')})));
 }
 const nav=(next=true)=>`<div class="row noprint" style="margin-top:1rem"><button class="btn alt" onclick="S.step--;render()">${t('back')}</button>${next&&S.step>2&&S.step<5||(S.step===2&&S.P.hosp)?`<button class="btn" onclick="S.step++;render()">${t('next')}</button>`:''}</div>`;
-window.s0=async()=>{const P=S.P;P.city=$('#c').value;P.need=$('#n').value.trim();P.visit=document.querySelector('input[name=vt]:checked').value;P.member=$('#m').value.trim();
+window.s0=async()=>{const P=S.P;P.city=$('#c').value;if(!P.city)return toast(X('Please choose your city.','कृपया अपना शहर चुनें।'));P.need=$('#n').value.trim();P.visit=document.querySelector('input[name=vt]:checked').value;P.member=$('#m').value.trim();
  try{const r=await api('/api/suggest?q='+encodeURIComponent(P.need));S.sug=r.ids;S.urgent=r.urgent}catch(e){S.sug=[]}S.step=1;render()};
 window.pickDept=async id=>{S.P.dept=S.D.departments.find(d=>d.id===id);await loadH();S.step=2;render()};
 async function loadH(){const g=S.geo?`&lat=${S.geo.lat}&lng=${S.geo.lng}`:'';S.hosps=await api(`/api/hospitals?city=${encodeURIComponent(S.P.city)}&dept=${S.P.dept.id}${g}`)}

@@ -26,7 +26,7 @@
     "name": "Jan Aushadhi Kendra — Aliganj (Sample)",
     "city": "Lucknow",
     "address": "Sector B Main Market, Aliganj, Lucknow",
-    "lat": 26.8850,
+    "lat": 26.885,
     "lng": 80.9462,
     "hours": "09:00 AM – 08:30 PM",
     "phone": "0522-555-8033",
@@ -37,8 +37,8 @@
     "name": "Jan Aushadhi Kendra — Kabir Chaura (Sample)",
     "city": "Varanasi",
     "address": "Opposite District Hospital Road, Varanasi",
-    "lat": 25.3170,
-    "lng": 83.0020,
+    "lat": 25.317,
+    "lng": 83.002,
     "hours": "08:00 AM – 09:00 PM",
     "phone": "0542-555-8101",
     "stockNote": "Essential generics & diabetes care"
@@ -59,7 +59,7 @@
     "name": "Jan Aushadhi Kendra — JLN Marg (Sample)",
     "city": "Jaipur",
     "address": "Gate 2 Campus Plaza, JLN Marg, Jaipur",
-    "lat": 26.8950,
+    "lat": 26.895,
     "lng": 75.8155,
     "hours": "08:00 AM – 10:00 PM",
     "phone": "0141-555-8201",
@@ -93,7 +93,7 @@
     "city": "Delhi NCR",
     "address": "Press Enclave Road, Saket, New Delhi",
     "lat": 28.5268,
-    "lng": 77.2110,
+    "lng": 77.211,
     "hours": "08:30 AM – 09:30 PM",
     "phone": "011-5558-8302",
     "stockNote": "Cardiac, renal, endocrine generics"
@@ -104,7 +104,7 @@
     "city": "Patna",
     "address": "Near Teaching Hospital Gate, Patna",
     "lat": 25.6175,
-    "lng": 85.1540,
+    "lng": 85.154,
     "hours": "08:00 AM – 09:00 PM",
     "phone": "0612-555-8401",
     "stockNote": "General, orthopedic & pediatric generics"
@@ -130,5 +130,38 @@
     "hours": "08:30 AM – 09:30 PM",
     "phone": "020-5558-8601",
     "stockNote": "Diabetes, BP, eye care & general generics"
+  },
+  {
+    "id": "ja-vja-01",
+    "name": "Jan Aushadhi Kendra — Governorpet (Sample)",
+    "city": "Vijayawada",
+    "address": "Near Government General Hospital, Governorpet, Vijayawada",
+    "lat": 16.513,
+    "lng": 80.62,
+    "hours": "08:00 AM – 09:00 PM",
+    "phone": "0866-555-8701",
+    "stockNote": "Chronic care & general generics"
+  },
+  {
+    "id": "ja-gnt-01",
+    "name": "Jan Aushadhi Kendra — Mangalagiri (Sample)",
+    "city": "Guntur",
+    "address": "Near Community Hospital Road, Mangalagiri",
+    "lat": 16.431,
+    "lng": 80.565,
+    "hours": "08:30 AM – 09:00 PM",
+    "phone": "0863-555-8711",
+    "stockNote": "Diabetes, BP & general generics"
+  },
+  {
+    "id": "ja-gnt-02",
+    "name": "Jan Aushadhi Kendra — Brodipet (Sample)",
+    "city": "Guntur",
+    "address": "Main Road, Brodipet, Guntur",
+    "lat": 16.302,
+    "lng": 80.444,
+    "hours": "09:00 AM – 08:30 PM",
+    "phone": "0863-555-8712",
+    "stockNote": "Heart, eye care & general generics"
   }
 ]
