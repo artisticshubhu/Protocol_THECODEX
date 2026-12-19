@@ -2,6 +2,8 @@
 
 A bilingual (**English / Hindi**) web application designed to help patients prepare for hospital visits—from identifying the right department and finding hospitals on a map to generating visit checklists, reading prescriptions via OCR, and getting quick AI-powered answers.
 
+Workable Website Prototype - https://protocolthecodex-production.up.railway.app/
+
 ---
 
 ## ✨ Features
