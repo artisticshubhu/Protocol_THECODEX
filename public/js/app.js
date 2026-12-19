@@ -18,7 +18,7 @@ const ts=()=>firebase.firestore.FieldValue.serverTimestamp(), toD=v=>v&&v.toDate
 const store={
  async list(c){if(S.fb){const q=await col(c).orderBy('createdAt','desc').get();return q.docs.map(d=>({id:d.id,...d.data()}))}return JSON.parse(localStorage[lk(c)]||'[]').sort((a,b)=>b.createdAt-a.createdAt)},
  async add(c,o){if(S.fb){const x=ts();return(await col(c).add({...o,createdAt:x,...(c==='reports'?{updatedAt:x}:{})})).id}const l=JSON.parse(localStorage[lk(c)]||'[]');const id='l'+Date.now();l.push({...o,id,createdAt:Date.now()});localStorage[lk(c)]=JSON.stringify(l);return id},
- async upd(c,id,o){if(S.fb)return col(c).doc(id).update(o);const l=JSON.parse(localStorage[lk(c)]||'[]');Object.assign(l.find(x=>x.id===id)||{},o);localStorage[lk(c)]=JSON.stringify(l)},
+ async upd(c,id,o){if(c==='reports')o={...o,updatedAt:S.fb?ts():Date.now()};if(S.fb)return col(c).doc(id).update(o);const l=JSON.parse(localStorage[lk(c)]||'[]');Object.assign(l.find(x=>x.id===id)||{},o);localStorage[lk(c)]=JSON.stringify(l)},
  async del(c,id){if(S.fb)return col(c).doc(id).delete();localStorage[lk(c)]=JSON.stringify(JSON.parse(localStorage[lk(c)]||'[]').filter(x=>x.id!==id))}};
 
 const ILL=`<svg class="ill" viewBox="0 0 360 220" aria-hidden="true"><circle cx="180" cy="110" r="96" fill="#fff" opacity=".08"/><path d="M30 190c10-40 40-60 70-62-6 34-30 56-70 62z" fill="#56702a" opacity=".7"/><rect x="20" y="190" width="320" height="6" rx="3" fill="#f3e3b0" opacity=".5"/><rect x="80" y="70" width="140" height="120" rx="10" fill="#f7f3e6"/><rect x="110" y="40" width="80" height="40" rx="8" fill="#e4ebd0"/><rect x="142" y="46" width="16" height="28" rx="3" fill="#a8321f"/><rect x="136" y="52" width="28" height="16" rx="3" fill="#a8321f"/><g fill="#56702a"><rect x="98" y="90" width="20" height="18" rx="3"/><rect x="140" y="90" width="20" height="18" rx="3"/><rect x="182" y="90" width="20" height="18" rx="3"/><rect x="98" y="120" width="20" height="18" rx="3"/><rect x="182" y="120" width="20" height="18" rx="3"/></g><rect x="138" y="140" width="24" height="50" rx="4" fill="#3b4f1c"/><g transform="rotate(-7 280 140)"><rect x="215" y="105" width="125" height="78" rx="10" fill="#b3841a"/><rect x="215" y="105" width="125" height="20" rx="10" fill="#8a5a00"/><circle cx="240" cy="150" r="11" fill="#f3e3b0"/><rect x="258" y="143" width="68" height="6" rx="3" fill="#f3e3b0"/><rect x="258" y="156" width="46" height="6" rx="3" fill="#f3e3b0" opacity=".7"/></g><circle cx="318" cy="92" r="18" fill="#56702a" stroke="#f7f3e6" stroke-width="4"/><path d="M309 92l7 7 13-14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
@@ -82,10 +82,10 @@ function render(){
   if(!S.user){$('#root').innerHTML=authView();return}
   if(!S.locTried){S.locTried=1;detectLoc()}
   const tabs=['plan','meds','ja','ask','me'];
-  $('#root').innerHTML=`<header class="top"><div class="bar"><div class="logo"><i>+</i>Ayushman Readiness</div><nav>${tabs.map(k=>`<a tabindex="0" class="${S.tab===k?'on':''}" onclick="S.tab='${k}';render()">${t(k)}</a>`).join('')}</nav>
+  $('#root').innerHTML=`<header class="top"><div class="bar"><div class="logo"><i>+</i>Ayushman Readiness</div><nav>${tabs.map(k=>`<a tabindex="0" class="${S.tab===k?'on':''}" onclick="S.tab='${k}';render()">${t(k)}${k==='me'?BADGE:''}</a>`).join('')}</nav>
   <button class="chip" onclick="setLang('${S.lang==='en'?'hi':'en'}')">${S.lang==='en'?'हिंदी':'English'}</button><button class="chip" onclick="signOut()">${esc(S.user.name.split(' ')[0])} · ${t('out')}</button></div></header>
   <main id="view"></main><footer>${t('sample')}</footer>`;
-  ({plan:vPlan,meds:vMeds,ja:vJA,ask:vAsk,me:vMe})[S.tab]();
+  ({plan:vPlan,meds:vMeds,ja:vJA,ask:vAsk,me:vMe})[S.tab]();if(Date.now()-(S.lastChk||0)>15000)checkDue();
 }
 const mapInit=pts=>{if(!window.L||!$('#map'))return;S.map=L.map('map').setView([pts[0].lat,pts[0].lng],12);if(S.geo)L.circleMarker([S.geo.lat,S.geo.lng],{radius:9,color:'#a8321f',fillOpacity:.6}).addTo(S.map).bindPopup(X('You are here','आप यहाँ हैं'));L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(S.map);
   const g=pts.map(p=>L.marker([p.lat,p.lng]).addTo(S.map).bindPopup(`<b>${esc(p.n)}</b><br>${esc(p.s||'')}<br><a target=_blank rel=noopener href="https://www.openstreetmap.org/directions?to=${p.lat},${p.lng}">${X('Directions','रास्ता')}</a>`));if(pts.length>1)S.map.fitBounds(L.featureGroup(g).getBounds().pad(.2))};
@@ -130,7 +130,7 @@ window.geo=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(as
 window.pickHosp=id=>{S.P.hosp=S.hosps.find(h=>h.id===id);S.P.called=false;S.step=3;render()};
 
 function vReport(){const P=S.P,it=cl(),sc=score(),d=it.filter(i=>P.checked[i.id]).length,ref='AVR-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+(P.hosp.id.slice(-2)+P.dept.id.slice(0,2)).toUpperCase();
- return `<div class="row noprint"><button class="btn" onclick="saveRep('${ref}')">💾 ${X('Save report','रिपोर्ट सहेजें')}</button><button class="btn alt" onclick="print()">🖨 ${X('Print / save PDF','प्रिंट / PDF')}</button><button class="btn alt" onclick="addRem()">⏰ ${X('Remind me to pack documents','दस्तावेज़ रिमाइंडर')}</button></div>
+ return `<div class="row noprint"><button class="btn" onclick="saveRep('${ref}')">💾 ${X('Save report','रिपोर्ट सहेजें')}</button><button class="btn alt" onclick="print()">🖨 ${X('Print / save PDF','प्रिंट / PDF')}</button><input id="rdt" type="datetime-local" value="${defDue()}" aria-label="Reminder time" style="width:auto"><button class="btn alt" onclick="addRem()">⏰ ${X('Remind me to pack documents','दस्तावेज़ रिमाइंडर')}</button><button class="btn alt" onclick="newPlan()">＋ ${X('New visit plan','नया प्लान')}</button></div>
  <div class="card noprint" style="margin-top:1rem"><label>${X('Medicines to ask the doctor about','डॉक्टर से पूछने वाली दवाइयाँ')}</label><div class="row"><select id="ms"><option value="">—</option>${S.D.medicines.map(m=>`<option>${esc(m.salt)}</option>`).join('')}</select><button class="btn sm" onclick="addMed($('#ms').value)">${X('Add','जोड़ें')}</button></div>
  <label for="nt">${X('Notes / questions for the doctor','डॉक्टर के लिए नोट्स / प्रश्न')}</label><textarea id="nt" rows="2" maxlength="500" onchange="S.P.notes=this.value">${esc(P.notes)}</textarea></div>
  <article class="card sheet" style="border:2px solid var(--ol)"><div class="row sp"><div><h2>${X('Visit Readiness Report','विजिट तैयारी रिपोर्ट')}</h2><p class="mu">${ref} · ${new Date().toLocaleDateString(S.lang==='hi'?'hi-IN':'en-IN')}${P.member?' · '+esc(P.member):''}</p></div><div class="score" style="--p:${sc}"><span>${sc}%</span></div></div>
@@ -143,8 +143,10 @@ window.addMed=v=>{if(v&&!S.P.meds.includes(v)){S.P.meds.push(v);toast(X('Added t
 window.saveRep=async ref=>{const P=S.P,it=cl(),o={ownerId:S.user.uid,refCode:ref,city:P.city,careNeed:(P.need||'-').slice(0,200),departmentId:P.dept.id,departmentName:P.dept.nameEn,visitType:P.visit,hospitalId:P.hosp.id,hospitalName:P.hosp.name.slice(0,120),hospitalStatus:P.hosp.status==='verified'?'verified':'confirm',
   checklistCompleted:it.filter(i=>P.checked[i.id]).length,checklistTotal:it.length,checkedDocIds:Object.keys(P.checked).filter(k=>P.checked[k]).slice(0,40),medicines:P.meds.slice(0,30),readinessScore:score()};
  if(P.member)o.memberName=P.member.slice(0,60);if(P.notes)o.notes=P.notes.slice(0,500);
- try{await store.add('reports',o);toast(X('Report saved to My space','रिपोर्ट सहेज ली गई'))}catch(e){toast(e.message)}};
-window.addRem=async()=>{try{await store.add('reminders',{title:(X('Pack documents for ','दस्तावेज़ रखें: ')+S.P.hosp.name).slice(0,120),category:'document',dueDate:new Date(Date.now()+864e5).toISOString().slice(0,10),completed:false});toast(X('Reminder added for tomorrow','कल के लिए रिमाइंडर जुड़ा'))}catch(e){toast(e.message)}};
+ try{if(P.repId){const u={...o};delete u.ownerId;await store.upd('reports',P.repId,u)}else P.repId=await store.add('reports',o);
+  S.hl=S.openRep=P.repId;S.tab='me';toast(X('Report saved to My space','रिपोर्ट My space में सहेजी गई'));render()}catch(e){toast(e.message)}};
+window.addRem=async()=>{const v=($('#rdt')||{}).value||defDue(),it=cl(),left=it.filter(i=>!S.P.checked[i.id]).length;
+ try{await store.add('reminders',{title:(X('Pack documents for ','दस्तावेज़ रखें: ')+S.P.hosp.name).slice(0,120),category:'document',dueDate:v,notes:(left+X(' of ',' / ')+it.length+X(' documents still to arrange',' दस्तावेज़ बाकी')).slice(0,300),completed:false});toast(X('Reminder set for ','रिमाइंडर सेट: ')+fmtDue({dueDate:v}))}catch(e){toast(e.message)}};
 
 /* ---------- Medicines + OCR ---------- */
 function vMeds(){$('#view').innerHTML=`<h1>${X('Medicine price awareness','दवा मूल्य जागरूकता')}</h1><div class="note">${X('Indicative sample prices. Never switch medicines on your own; ask your doctor or pharmacist.','सांकेतिक सैंपल दाम। दवा स्वयं न बदलें; डॉक्टर या फार्मासिस्ट से पूछें।')}</div>
@@ -167,12 +169,54 @@ function vAsk(){$('#view').innerHTML=`<h1>${X('Ask about PM-JAY','PM-JAY के 
 window.askQ=async()=>{const q=$('#aq').value.trim();if(!q)return;$('#aa').innerHTML='<p class="mu">…</p>';try{const r=await api('/api/ask',{method:'POST',body:JSON.stringify({question:q,lang:S.lang})});$('#aa').innerHTML=`<div class="note" style="margin-top:.8rem">${esc(r.answer)}<br><span class="mu">${r.source}</span> <button class="btn alt sm" onclick="speak(${esc(JSON.stringify(r.answer))})">🔊</button></div>`}catch(e){$('#aa').textContent=e.message}};
 
 /* ---------- My space ---------- */
-async function vMe(){$('#view').innerHTML='<p>…</p>';let reps=[],rem=[];try{[reps,rem]=await Promise.all([store.list('reports'),store.list('reminders')])}catch(e){toast(e.message)}
- const dt=x=>toD(x).toLocaleDateString(S.lang==='hi'?'hi-IN':'en-IN');
- $('#view').innerHTML=`<h1>${X('Hello','नमस्ते')}, ${esc(S.user.name)}</h1>${false?`<div class="note">${X('Guest data is kept on this device only.','अतिथि डेटा केवल इसी डिवाइस पर रहता है।')}</div>`:''}
- <div class="grid"><section><h2>${X('Saved reports','सहेजी रिपोर्ट')}</h2>${reps.map(r=>`<div class="card"><div class="row sp"><b>${esc(r.hospitalName)}</b><span class="score" style="--p:${r.readinessScore};width:56px;height:56px;font-size:.95rem"><span style="width:42px;height:42px">${r.readinessScore}</span></span></div><p class="mu">${esc(r.departmentName)} · ${esc(r.refCode)} · ${dt(r.createdAt)}<br>${r.checklistCompleted}/${r.checklistTotal} ${X('documents ready','दस्तावेज़ तैयार')}</p><button class="btn danger sm" onclick="delItem('reports','${r.id}')">${X('Delete','हटाएं')}</button></div>`).join('')||`<div class="card mu">${X('No reports yet. Plan a visit and save one.','अभी कोई रिपोर्ट नहीं। विजिट प्लान करके सहेजें।')}</div>`}</section>
- <section><h2>${X('Reminders','रिमाइंडर')}</h2><div class="card"><input id="rt" maxlength="120" placeholder="${X('e.g. Call hospital desk','जैसे: अस्पताल डेस्क को कॉल')}"><div class="row" style="margin-top:.5rem"><select id="rc" style="flex:1"><option value="document">${X('Documents','दस्तावेज़')}</option><option value="appointment">${X('Appointment','अपॉइंटमेंट')}</option><option value="hospital_call">${X('Hospital call','अस्पताल कॉल')}</option><option value="medicine">${X('Medicine','दवा')}</option></select><input id="rd" type="date" style="flex:1" value="${new Date().toISOString().slice(0,10)}"><button class="btn sm" onclick="newRem()">${X('Add','जोड़ें')}</button></div></div>
- ${rem.map(r=>`<label class="ck ${r.completed?'on':''}"><input type="checkbox" ${r.completed?'checked':''} onchange="store.upd('reminders','${r.id}',{completed:this.checked}).then(vMe)"><span><b>${esc(r.title)}</b><br><span class="mu">${esc(r.dueDate)} · ${esc(r.category)}</span></span><a style="margin-left:auto;color:var(--rd)" onclick="event.preventDefault();delItem('reminders','${r.id}')">✕</a></label>`).join('')}</section></div>`}
-window.newRem=async()=>{const t=$('#rt').value.trim();if(!t)return toast(X('Enter a title.','शीर्षक लिखें।'));try{await store.add('reminders',{title:t,category:$('#rc').value,dueDate:$('#rd').value,completed:false});vMe()}catch(e){toast(e.message)}};
-window.delItem=async(c,id)=>{await store.del(c,id);vMe()};
+const BADGE='<span id="rbadge" hidden style="background:#a8321f;color:#fff;border-radius:99px;padding:0 .45rem;margin-left:.35rem;font-size:.75rem"></span>';
+const defDue=()=>{const d=new Date(Date.now()+36e5);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
+const dueMs=r=>{const v=String(r.dueDate||'');return new Date(v.length<=10?v+'T09:00':v).getTime()};
+const remState=r=>r.completed?'done':dueMs(r)<Date.now()?'over':dueMs(r)-Date.now()<864e5?'soon':'up';
+const fmtDue=r=>{const v=String(r.dueDate||'');return new Date(v.length<=10?v+'T09:00':v).toLocaleString(S.lang==='hi'?'hi-IN':'en-IN',v.length<=10?{dateStyle:'medium'}:{dateStyle:'medium',timeStyle:'short'})};
+const calUrl=r=>{const a=new Date(dueMs(r)),e=new Date(+a+36e5),f=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(r.title)+'&dates='+f(a)+'/'+f(e)};
+const catName=c=>({document:X('Documents','दस्तावेज़'),appointment:X('Appointment','अपॉइंटमेंट'),hospital_call:X('Hospital call','अस्पताल कॉल'),medicine:X('Medicine','दवा')})[c]||c;
+async function checkDue(){
+  if(!S.user)return;S.lastChk=Date.now();let l=[];try{l=await store.list('reminders')}catch(e){return}
+  const due=l.filter(r=>!r.completed&&dueMs(r)<=Date.now()),seen=JSON.parse(sessionStorage.ayseen||'[]');
+  due.filter(r=>!seen.includes(r.id)).forEach(r=>{toast('⏰ '+r.title);try{if(Notification.permission==='granted')new Notification('Ayushman Readiness',{body:r.title})}catch(e){}seen.push(r.id)});
+  sessionStorage.ayseen=JSON.stringify(seen);const b=$('#rbadge');if(b){b.textContent=due.length||'';b.hidden=!due.length}
+}
+setInterval(checkDue,30000);
+window.enableNotif=()=>Notification.requestPermission().then(()=>vMe());
+const dtf=x=>(x&&x.toDate?x.toDate():new Date(x||Date.now())).toLocaleDateString(S.lang==='hi'?'hi-IN':'en-IN');
+function repCard(r){
+  const open=S.openRep===r.id,rule=S.D['checklist-rules'][r.visitType]||{items:[]},h=S.D.hospitals.find(x=>x.id===r.hospitalId)||{},md=r.medicines||[],ck=r.checkedDocIds||[];
+  return `<div class="card ${open?'sheet':'noprint'}" ${S.hl===r.id?'style="outline:3px solid var(--go)"':''}>
+  <div class="row sp"><b>${esc(r.hospitalName)}</b><span class="score" style="--p:${r.readinessScore};width:56px;height:56px;font-size:.95rem"><span style="width:42px;height:42px">${r.readinessScore}</span></span></div>
+  <p class="mu">${esc(r.departmentName)} · ${esc(r.refCode)} · ${dtf(r.createdAt)}${r.memberName?' · '+esc(r.memberName):''}<br>${r.checklistCompleted}/${r.checklistTotal} ${X('documents ready','दस्तावेज़ तैयार')}${md.length?' · '+md.length+' '+X('medicines','दवाइयाँ'):''}</p>
+  ${open?`<h3>${X('Documents','दस्तावेज़')}</h3><ul style="list-style:none;padding:0">${rule.items.map(i=>`<li>${ck.includes(i.id)?'☑':'☐'} ${esc(pe(i))}</li>`).join('')}</ul>${md.length?`<h3>${X('Medicines to discuss','दवाइयाँ (चर्चा हेतु)')}</h3><ul>${md.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}${r.notes?`<h3>${X('Notes','नोट्स')}</h3><p>${esc(r.notes)}</p>`:''}${h.phone?`<p>🏥 ${esc(h.deskLocation||'')} · 🕘 ${esc(h.opdHours||'')} · 📞 ${h.phone}</p>`:''}<p class="note">${t('sample')}</p>`:''}
+  <div class="row noprint"><button class="btn sm" onclick="toggleRep('${r.id}')">${open?X('Hide','छुपाएँ'):X('View','देखें')}</button>${open?`<button class="btn alt sm" onclick="print()">🖨 ${X('Print','प्रिंट')}</button>`:''}<button class="btn danger sm" onclick="delItem('reports','${r.id}')">${X('Delete','हटाएं')}</button></div></div>`}
+function rItem(r){
+  const lab={done:['b-ok',X('Done','पूरा')],over:['b-rq',X('Overdue','देर हो गई')],soon:['b-cf',X('Due soon','जल्द')],up:['b-ok',X('Upcoming','आगामी')]}[remState(r)];
+  return `<div class="ck ${r.completed?'on':''}" style="cursor:default"><input type="checkbox" aria-label="${X('Mark done','पूरा करें')}" ${r.completed?'checked':''} onchange="togRem('${r.id}',this.checked)"><span style="flex:1"><b style="${r.completed?'text-decoration:line-through':''}">${esc(r.title)}</b><br><span class="mu">⏰ ${esc(fmtDue(r))} · ${catName(r.category)}</span> <span class="badge ${lab[0]}">${lab[1]}</span>${r.notes?`<br><span class="mu">${esc(r.notes)}</span>`:''}</span><span style="display:flex;flex-direction:column;gap:.3rem"><a class="btn alt sm" target="_blank" rel="noopener" title="Google Calendar" href="${calUrl(r)}">📅</a><button class="btn danger sm" aria-label="${X('Delete','हटाएं')}" onclick="delItem('reminders','${r.id}')">✕</button></span></div>`}
+async function vMe(){
+  $('#view').innerHTML='<p>…</p>';let reps=[],rem=[];
+  try{[reps,rem]=await Promise.all([store.list('reports'),store.list('reminders')])}catch(e){toast(e.message)}
+  rem.sort((a,b)=>(!!a.completed-!!b.completed)||dueMs(a)-dueMs(b));
+  const f=S.rf||'all',shown=f==='all'?rem:rem.filter(r=>f==='done'?r.completed:!r.completed),late=rem.filter(r=>!r.completed&&dueMs(r)<Date.now()).length;
+  const fl={all:X('All','सभी'),pending:X('Pending','बाकी'),done:X('Done','पूरे')};
+  $('#view').innerHTML=`<h1 class="noprint">${X('Hello','नमस्ते')}, ${esc(S.user.name)}</h1><div class="grid">
+  <section><h2 class="noprint">${X('Saved reports','सहेजी रिपोर्ट')} (${reps.length})</h2>${reps.map(repCard).join('')||`<div class="card mu noprint">${X('No reports yet. Plan a visit and save one.','अभी कोई रिपोर्ट नहीं। विजिट प्लान करके सहेजें।')}</div>`}</section>
+  <section class="noprint"><h2>${X('Reminders','रिमाइंडर')} ${late?`<span class="badge b-rq">${late} ${X('overdue','देर')}</span>`:''}</h2>
+  <div class="card"><input id="rt" maxlength="120" aria-label="${X('Reminder title','रिमाइंडर शीर्षक')}" placeholder="${X('e.g. Call hospital desk','जैसे: अस्पताल डेस्क को कॉल')}">
+  <div class="row" style="margin-top:.5rem"><select id="rc" style="flex:1;min-width:130px"><option value="document">${catName('document')}</option><option value="appointment">${catName('appointment')}</option><option value="hospital_call">${catName('hospital_call')}</option><option value="medicine">${catName('medicine')}</option></select><input id="rd" type="datetime-local" value="${defDue()}" style="flex:1;min-width:190px"></div>
+  <input id="rn" maxlength="300" style="margin-top:.5rem" placeholder="${X('Note (optional)','नोट (वैकल्पिक)')}"><button class="btn" style="margin-top:.6rem" onclick="newRem()">${X('Add reminder','रिमाइंडर जोड़ें')}</button></div>
+  ${'Notification' in window&&Notification.permission==='default'?`<div class="note" style="margin-bottom:1rem">${X('Get an alert when a reminder is due.','रिमाइंडर का समय होने पर अलर्ट पाएँ।')} <button class="btn sm" onclick="enableNotif()">${X('Enable alerts','अलर्ट चालू करें')}</button></div>`:''}
+  <div class="row" style="margin-bottom:.6rem">${Object.keys(fl).map(k=>`<button class="btn sm ${f===k?'':'alt'}" onclick="S.rf='${k}';vMe()">${fl[k]}</button>`).join('')}</div>
+  ${shown.map(rItem).join('')||`<div class="card mu">${X('No reminders here. Add one above.','यहाँ कोई रिमाइंडर नहीं। ऊपर से जोड़ें।')}</div>`}</section></div>`;
+  checkDue();
+}
+window.toggleRep=id=>{S.openRep=S.openRep===id?null:id;S.hl=null;vMe()};
+window.newRem=async()=>{const ti=$('#rt').value.trim(),dv=$('#rd').value,n=$('#rn').value.trim();if(!ti)return toast(X('Enter a title.','शीर्षक लिखें।'));if(!dv)return toast(X('Pick a date and time.','तारीख और समय चुनें।'));
+  const o={title:ti,category:$('#rc').value,dueDate:dv,completed:false};if(n)o.notes=n;
+  try{await store.add('reminders',o);toast(X('Reminder added','रिमाइंडर जुड़ा'));vMe()}catch(e){toast(e.message)}};
+window.togRem=async(id,v)=>{try{await store.upd('reminders',id,{completed:v});vMe()}catch(e){toast(e.message)}};
+window.delItem=async(c,id)=>{try{await store.del(c,id);if(S.P.repId===id)S.P.repId=null;vMe()}catch(e){toast(e.message)}};
+window.newPlan=()=>{S.P={city:S.P.city,need:'',visit:'new',member:'',dept:null,hosp:null,checked:{},called:false,meds:[],notes:''};S.step=0;S.tab='plan';render()};
 boot();
