@@ -21,6 +21,8 @@ const store={
  async upd(c,id,o){if(S.fb)return col(c).doc(id).update(o);const l=JSON.parse(localStorage[lk(c)]||'[]');Object.assign(l.find(x=>x.id===id)||{},o);localStorage[lk(c)]=JSON.stringify(l)},
  async del(c,id){if(S.fb)return col(c).doc(id).delete();localStorage[lk(c)]=JSON.stringify(JSON.parse(localStorage[lk(c)]||'[]').filter(x=>x.id!==id))}};
 
+const ILL=`<svg class="ill" viewBox="0 0 360 220" aria-hidden="true"><circle cx="180" cy="110" r="96" fill="#fff" opacity=".08"/><path d="M30 190c10-40 40-60 70-62-6 34-30 56-70 62z" fill="#56702a" opacity=".7"/><rect x="20" y="190" width="320" height="6" rx="3" fill="#f3e3b0" opacity=".5"/><rect x="80" y="70" width="140" height="120" rx="10" fill="#f7f3e6"/><rect x="110" y="40" width="80" height="40" rx="8" fill="#e4ebd0"/><rect x="142" y="46" width="16" height="28" rx="3" fill="#a8321f"/><rect x="136" y="52" width="28" height="16" rx="3" fill="#a8321f"/><g fill="#56702a"><rect x="98" y="90" width="20" height="18" rx="3"/><rect x="140" y="90" width="20" height="18" rx="3"/><rect x="182" y="90" width="20" height="18" rx="3"/><rect x="98" y="120" width="20" height="18" rx="3"/><rect x="182" y="120" width="20" height="18" rx="3"/></g><rect x="138" y="140" width="24" height="50" rx="4" fill="#3b4f1c"/><g transform="rotate(-7 280 140)"><rect x="215" y="105" width="125" height="78" rx="10" fill="#b3841a"/><rect x="215" y="105" width="125" height="20" rx="10" fill="#8a5a00"/><circle cx="240" cy="150" r="11" fill="#f3e3b0"/><rect x="258" y="143" width="68" height="6" rx="3" fill="#f3e3b0"/><rect x="258" y="156" width="46" height="6" rx="3" fill="#f3e3b0" opacity=".7"/></g><circle cx="318" cy="92" r="18" fill="#56702a" stroke="#f7f3e6" stroke-width="4"/><path d="M309 92l7 7 13-14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+const ICON={stethoscope:'🩺',heart:'❤️',droplet:'💧',bone:'🦴',scissors:'✂️',eye:'👁️',baby:'🤰',ribbon:'🎗️',brain:'🧠',ear:'👂',smile:'🧒'};
 /* ---------- Auth ---------- */
 async function boot(){
   S.cfg=await api('/api/config').catch(()=>({}));
@@ -35,36 +37,49 @@ async function boot(){
   }else{try{S.user=JSON.parse(localStorage.ayuser||'null')}catch(e){}render()}
 }
 function authView(){const m=S.mode||'in';
- return `<div class="auth"><section class="l"><div class="logo"><i>+</i>Ayushman Visit Readiness</div><h1>${X('Walk into the hospital ready.','अस्पताल पूरी तैयारी से जाएँ।')}</h1>
- <ul><li>${X('Find the right department and a PM-JAY listed hospital','सही विभाग और PM-JAY सूचीबद्ध अस्पताल खोजें')}</li><li>${X('Get a document checklist for your visit type','अपनी विजिट के अनुसार दस्तावेज़ सूची पाएं')}</li><li>${X('Compare branded vs Jan Aushadhi generic prices','ब्रांडेड और जन औषधि जेनेरिक दाम तुलना')}</li><li>${X('Print a one-page readiness report','एक पेज की तैयारी रिपोर्ट प्रिंट करें')}</li></ul>
+ return `<div class="auth"><section class="l"><div class="logo"><i>+</i>Ayushman Visit Readiness</div>${ILL}<h1>${X('Walk into the hospital ready.','अस्पताल पूरी तैयारी से जाएँ।')}</h1>
+ <ul class="feat"><li>${X('Find the right department and a PM-JAY listed hospital','सही विभाग और PM-JAY सूचीबद्ध अस्पताल खोजें')}</li><li>${X('Get a document checklist for your visit type','अपनी विजिट के अनुसार दस्तावेज़ सूची पाएं')}</li><li>${X('Compare branded vs Jan Aushadhi generic prices','ब्रांडेड और जन औषधि जेनेरिक दाम तुलना')}</li><li>${X('Print a one-page readiness report','एक पेज की तैयारी रिपोर्ट प्रिंट करें')}</li></ul>
  <div class="row"><button class="chip" onclick="setLang('${S.lang==='en'?'hi':'en'}')">${S.lang==='en'?'हिंदी':'English'}</button></div></section>
  <section class="r"><form onsubmit="return doAuth(event,'${m}')"><div class="tabs"><button type="button" class="${m==='in'?'on':''}" onclick="S.mode='in';render()">${t('in')}</button><button type="button" class="${m==='up'?'on':''}" onclick="S.mode='up';render()">${t('up')}</button></div>
  ${m==='up'?`<label for="an">${t('name')}</label><input id="an" required maxlength="80" autocomplete="name">`:''}
  <label for="ae">${t('email')}</label><input id="ae" type="email" required autocomplete="email"><label for="ap">${t('pass')}</label><input id="ap" type="password" minlength="6" required autocomplete="${m==='up'?'new':'current'}-password">
  <p id="aerr" class="mu" style="color:var(--rd)"></p><button class="btn" style="width:100%">${t(m)}</button>
  ${S.fb?`<button type="button" class="btn alt" style="width:100%;margin-top:.6rem" onclick="googleIn()">${t('google')}</button>`:''}
- <button type="button" class="btn alt" style="width:100%;margin-top:.6rem" onclick="guestIn()">${t('guest')}</button>
  <p class="mu" style="margin-top:1rem">${S.fb?'Firebase Auth + Firestore':X('Local demo accounts (add Firebase keys in .env for cloud sync)','लोकल डेमो खाते (क्लाउड सिंक के लिए .env में Firebase कुंजी जोड़ें)')}</p></form></section></div>`}
 window.doAuth=async(e,m)=>{e.preventDefault();const em=$('#ae').value.trim(),pw=$('#ap').value,nm=$('#an')?.value.trim();$('#aerr').textContent='';
  try{if(S.fb){S.pendName=nm;const a=firebase.auth();if(m==='up'){const c=await a.createUserWithEmailAndPassword(em,pw);await c.user.updateProfile({displayName:nm});S.user.name=nm}else await a.signInWithEmailAndPassword(em,pw)}
  else{const r=await api('/api/auth/'+(m==='up'?'register':'login'),{method:'POST',body:JSON.stringify({name:nm,email:em,password:pw})});S.user=r.user;localStorage.ayuser=JSON.stringify(r.user);render()}}
  catch(x){$('#aerr').textContent=x.message.replace('Firebase: ','')}};
 window.googleIn=()=>firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(x=>$('#aerr').textContent=x.message);
-window.guestIn=()=>{if(S.fb)firebase.auth().signInAnonymously().catch(x=>$('#aerr').textContent=x.message);else{S.user={uid:'guest',name:X('Guest','अतिथि')};render()}};
 window.signOut=()=>{if(S.fb)firebase.auth().signOut();else{localStorage.removeItem('ayuser');S.user=null;render()}};
 window.setLang=l=>{S.lang=l;localStorage.ayl=l;document.documentElement.lang=l;render()};
 
+
+/* ---------- Auto location ---------- */
+function locBar(){const st=S.locState,ok=st==='ok';return `<div class="loc ${ok?'ok':''}">📍 <span>${ok?X('Location detected: ','स्थान मिल गया: ')+'<b>'+esc(S.near.c)+'</b>'+(S.near.d>100?X(' (no sample hospitals within 100 km, please pick a city)',' (100 किमी में कोई सैंपल अस्पताल नहीं, शहर चुनें)'):''):st==='denied'?X('Location is off. Allow access or choose a city.','लोकेशन बंद है। अनुमति दें या शहर चुनें।'):X('Detecting your location…','आपका स्थान खोज रहे हैं…')}</span><button class="btn sm alt" onclick="detectLoc(1)">${X('Detect again','फिर खोजें')}</button></div>`}
+window.detectLoc=manual=>{
+  if(!navigator.geolocation){S.locState='denied';return}
+  S.locState='busy';
+  navigator.geolocation.getCurrentPosition(async p=>{
+    S.geo={lat:p.coords.latitude,lng:p.coords.longitude};let b=null;
+    for(const h of S.D.hospitals){const d=dist(S.geo.lat,S.geo.lng,h.lat,h.lng);if(!b||d<b.d)b={d,c:h.city}}
+    S.near=b;S.locState='ok';if(b.d<=100){S.P.city=b.c;S.jc=b.c}
+    if($('#n'))S.P.need=$('#n').value;if($('#m'))S.P.member=$('#m').value;
+    if(S.step===2&&S.P.dept)await loadH();render();if(manual)toast(X('Location updated','स्थान अपडेट हुआ'));
+  },()=>{S.locState='denied';if(S.user)render()},{timeout:10000,maximumAge:600000});
+};
 /* ---------- Shell ---------- */
 function render(){
   if(S.map){S.map.remove();S.map=null}
   if(!S.user){$('#root').innerHTML=authView();return}
+  if(!S.locTried){S.locTried=1;detectLoc()}
   const tabs=['plan','meds','ja','ask','me'];
   $('#root').innerHTML=`<header class="top"><div class="bar"><div class="logo"><i>+</i>Ayushman Readiness</div><nav>${tabs.map(k=>`<a tabindex="0" class="${S.tab===k?'on':''}" onclick="S.tab='${k}';render()">${t(k)}</a>`).join('')}</nav>
   <button class="chip" onclick="setLang('${S.lang==='en'?'hi':'en'}')">${S.lang==='en'?'हिंदी':'English'}</button><button class="chip" onclick="signOut()">${esc(S.user.name.split(' ')[0])} · ${t('out')}</button></div></header>
   <main id="view"></main><footer>${t('sample')}</footer>`;
   ({plan:vPlan,meds:vMeds,ja:vJA,ask:vAsk,me:vMe})[S.tab]();
 }
-const mapInit=pts=>{if(!window.L||!$('#map'))return;S.map=L.map('map').setView([pts[0].lat,pts[0].lng],12);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(S.map);
+const mapInit=pts=>{if(!window.L||!$('#map'))return;S.map=L.map('map').setView([pts[0].lat,pts[0].lng],12);if(S.geo)L.circleMarker([S.geo.lat,S.geo.lng],{radius:9,color:'#a8321f',fillOpacity:.6}).addTo(S.map).bindPopup(X('You are here','आप यहाँ हैं'));L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(S.map);
   const g=pts.map(p=>L.marker([p.lat,p.lng]).addTo(S.map).bindPopup(`<b>${esc(p.n)}</b><br>${esc(p.s||'')}<br><a target=_blank rel=noopener href="https://www.openstreetmap.org/directions?to=${p.lat},${p.lng}">${X('Directions','रास्ता')}</a>`));if(pts.length>1)S.map.fitBounds(L.featureGroup(g).getBounds().pad(.2))};
 const cities=()=>[...new Set(S.D.hospitals.map(h=>h.city))].sort();
 const cityOpts=v=>cities().map(c=>`<option ${c===v?'selected':''}>${c}</option>`).join('');
@@ -76,14 +91,14 @@ const cl=()=>S.D['checklist-rules'][S.P.visit].items;
 function vPlan(){const st=S.step,P=S.P;
  const path=`<div class="path" role="tablist">${t('steps').map((n,i)=>`<button class="${i<st?'done':i===st?'cur':''}" ${i>st?'disabled':''} onclick="S.step=${i};render()">${n}</button>`).join('')}</div>`;
  let b='';
- if(st===0)b=`<div class="hero"><h1>${X('Prepare for your hospital visit','अपनी अस्पताल विजिट की तैयारी करें')}</h1><p>${X('Tell us what care you need. We suggest a department, shortlist PM-JAY hospitals and build your checklist.','बताइए कौन सी सेवा चाहिए। हम विभाग सुझाएंगे, PM-JAY अस्पताल दिखाएंगे और सूची बनाएंगे।')}</p></div>
-  <div class="card"><label for="c">${X('Your city','आपका शहर')}</label><select id="c">${cityOpts(P.city)}</select>
+ if(st===0)b=`<div class="hero">${ILL}<h1>${X('Prepare for your hospital visit','अपनी अस्पताल विजिट की तैयारी करें')}</h1><p>${X('Tell us what care you need. We suggest a department, shortlist PM-JAY hospitals and build your checklist.','बताइए कौन सी सेवा चाहिए। हम विभाग सुझाएंगे, PM-JAY अस्पताल दिखाएंगे और सूची बनाएंगे।')}</p><div class="stats"><div><b>${S.D.hospitals.length}</b>${X('hospitals','अस्पताल')}</div><div><b>${cities().length}</b>${X('cities','शहर')}</div><div><b>${S.D.medicines.length}</b>${X('medicines','दवाइयाँ')}</div><div><b>${S.D['jan-aushadhi'].length}</b>${X('Jan Aushadhi','जन औषधि')}</div></div></div>
+  ${locBar()}<div class="card"><label for="c">${X('Your city','आपका शहर')}</label><select id="c">${cityOpts(P.city)}</select>
   <label for="n">${X('What care do you need? (e.g. knee pain, cataract, sugar check-up)','आपको क्या इलाज चाहिए? (जैसे घुटना दर्द, मोतियाबिंद, शुगर जांच)')}</label><textarea id="n" rows="2" maxlength="200">${esc(P.need)}</textarea>
   <label>${X('Visit type','विजिट का प्रकार')}</label><div class="grid">${Object.values(S.D['checklist-rules']).map(v=>`<label class="ck ${P.visit===v.id?'on':''}" style="margin:0"><input type="radio" name="vt" value="${v.id}" ${P.visit===v.id?'checked':''}><span><b>${pk(v,'label')}</b><br><span class="mu">${pk(v,'desc')}</span></span></label>`).join('')}</div>
   <label for="m">${X('For whom? (optional)','किसके लिए? (वैकल्पिक)')}</label><input id="m" maxlength="60" value="${esc(P.member)}">
   <div class="row" style="margin-top:1rem"><button class="btn" onclick="s0()">${t('next')}</button><button class="btn alt" onclick="S.step=1;S.sug=[];render()">${X('Browse all departments','सभी विभाग देखें')}</button></div></div>`;
  if(st===1)b=`${S.urgent?`<div class="alert"><b>${X('This may be an emergency.','यह आपातकाल हो सकता है।')}</b> ${X('Do not wait for an appointment. Call 108 or 112 now, or go to the nearest emergency department.','अपॉइंटमेंट का इंतज़ार न करें। अभी 108 या 112 पर कॉल करें या निकटतम आपातकालीन विभाग जाएँ।')}</div>`:''}
-  <h2>${S.sug.length?X('Suggested for you','आपके लिए सुझाव'):X('Choose a department','विभाग चुनें')}</h2><div class="grid">${S.D.departments.sort((a,b)=>S.sug.includes(b.id)-S.sug.includes(a.id)).map(d=>`<div class="card"><h3>${pk(d,'name')}</h3><p class="mu">${pk(d,'desc')}</p>${S.sug.includes(d.id)?`<span class="badge b-ok">${X('Best match','सबसे उपयुक्त')}</span> `:''}<button class="btn sm" onclick="pickDept('${d.id}')">${X('Select','चुनें')}</button></div>`).join('')}</div>${nav()}`;
+  <h2>${S.sug.length?X('Suggested for you','आपके लिए सुझाव'):X('Choose a department','विभाग चुनें')}</h2><div class="grid">${S.D.departments.sort((a,b)=>S.sug.includes(b.id)-S.sug.includes(a.id)).map(d=>`<div class="card dept"><div class="ico">${ICON[d.icon]||'🏥'}</div><h3>${pk(d,'name')}</h3><p class="mu">${pk(d,'desc')}</p>${S.sug.includes(d.id)?`<span class="badge b-ok">${X('Best match','सबसे उपयुक्त')}</span> `:''}<button class="btn sm" onclick="pickDept('${d.id}')">${X('Select','चुनें')}</button></div>`).join('')}</div>${nav()}`;
  if(st===2)b=`<div class="row sp"><h2>${X('Hospitals in','अस्पताल:')} ${esc(P.city)} · ${pk(P.dept,'name')}</h2><button class="btn alt sm" onclick="geo()">${X('Sort by my location','मेरे नज़दीक')}</button></div><div id="map"></div>
   ${S.hosps.length?`<div class="grid">${S.hosps.map(h=>`<div class="card"><h3>${esc(pk(h,'name'))}</h3><p class="mu">${esc(h.area)} · ${h.type}${h.distanceKm!=null?` · ${h.distanceKm} km`:''}</p>
   <span class="badge ${h.status==='verified'?'b-ok':'b-cf'}">${esc(pk(h,'statusLabel'))}</span><p class="mu">${esc(h.sourceNote)}</p>
@@ -134,7 +149,7 @@ window.doOcr=async f=>{if(!f||!window.Tesseract)return;toast(X('Reading prescrip
  const hit=S.D.medicines.filter(m=>tx.toLowerCase().includes(m.salt.split(' ')[0].toLowerCase()));$('#ot').insertAdjacentHTML('afterend',`<p><b>${X('Possible matches (verify with your prescription):','संभावित मिलान (पर्ची से मिलाएं):')}</b> ${hit.map(m=>`<a style="cursor:pointer;color:var(--ol)" onclick="listMeds('${m.salt.split(' ')[0]}');$('#q').value='${m.salt.split(' ')[0]}'">${m.salt.split(' ')[0]}</a>`).join(', ')||'—'}</p>`)};
 
 /* ---------- Jan Aushadhi ---------- */
-function vJA(){const c=S.jc||cities()[0];$('#view').innerHTML=`<h1>${X('Jan Aushadhi outlet finder','जन औषधि केंद्र खोजें')}</h1><div class="card row"><select id="jc" style="max-width:260px" onchange="S.jc=this.value;vJA()">${cityOpts(c)}</select><button class="btn alt" onclick="jaNear()">📍 ${X('Nearest to me','मेरे नज़दीक')}</button></div><div id="map"></div><div class="grid" id="jl"></div>`;jaList(S.D['jan-aushadhi'].filter(j=>j.city===c))}
+function vJA(){const c=S.jc||cities()[0];$('#view').innerHTML=`<h1>${X('Jan Aushadhi outlet finder','जन औषधि केंद्र खोजें')}</h1>${locBar()}<div class="card row"><select id="jc" style="max-width:260px" onchange="S.jc=this.value;vJA()">${cityOpts(c)}</select><button class="btn alt" onclick="jaNear()">📍 ${X('Nearest to me','मेरे नज़दीक')}</button></div><div id="map"></div><div class="grid" id="jl"></div>`;jaList(S.D['jan-aushadhi'].filter(j=>j.city===c).map(j=>({...j,km:S.geo?dist(S.geo.lat,S.geo.lng,j.lat,j.lng):null})).sort((a,b)=>(a.km??0)-(b.km??0)))}
 function jaList(l){if(!l.length)return;$('#jl').innerHTML=l.map(j=>`<div class="card"><h3>${esc(j.name)}</h3><p>${esc(j.address)}${j.km!=null?` · <b>${j.km.toFixed(1)} km</b>`:''}<br>🕘 ${esc(j.hours)} · 📞 <a href="tel:${j.phone}">${j.phone}</a></p><p class="mu">${esc(j.stockNote)}</p><a class="btn sm" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?to=${j.lat},${j.lng}">${X('Directions','रास्ता')}</a></div>`).join('');mapInit(l.map(j=>({lat:j.lat,lng:j.lng,n:j.name,s:j.hours})))}
 window.jaNear=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{if(S.map){S.map.remove();S.map=null}const l=S.D['jan-aushadhi'].map(j=>({...j,km:dist(p.coords.latitude,p.coords.longitude,j.lat,j.lng)})).sort((a,b)=>a.km-b.km).slice(0,5);jaList(l)},()=>toast(X('Location permission denied.','लोकेशन की अनुमति नहीं मिली।'))):0;
 
@@ -146,7 +161,7 @@ window.askQ=async()=>{const q=$('#aq').value.trim();if(!q)return;$('#aa').innerH
 /* ---------- My space ---------- */
 async function vMe(){$('#view').innerHTML='<p>…</p>';let reps=[],rem=[];try{[reps,rem]=await Promise.all([store.list('reports'),store.list('reminders')])}catch(e){toast(e.message)}
  const dt=x=>toD(x).toLocaleDateString(S.lang==='hi'?'hi-IN':'en-IN');
- $('#view').innerHTML=`<h1>${X('Hello','नमस्ते')}, ${esc(S.user.name)}</h1>${S.user.anon||S.user.uid==='guest'?`<div class="note">${X('Guest data is kept on this device only.','अतिथि डेटा केवल इसी डिवाइस पर रहता है।')}</div>`:''}
+ $('#view').innerHTML=`<h1>${X('Hello','नमस्ते')}, ${esc(S.user.name)}</h1>${false?`<div class="note">${X('Guest data is kept on this device only.','अतिथि डेटा केवल इसी डिवाइस पर रहता है।')}</div>`:''}
  <div class="grid"><section><h2>${X('Saved reports','सहेजी रिपोर्ट')}</h2>${reps.map(r=>`<div class="card"><div class="row sp"><b>${esc(r.hospitalName)}</b><span class="score" style="--p:${r.readinessScore};width:56px;height:56px;font-size:.95rem"><span style="width:42px;height:42px">${r.readinessScore}</span></span></div><p class="mu">${esc(r.departmentName)} · ${esc(r.refCode)} · ${dt(r.createdAt)}<br>${r.checklistCompleted}/${r.checklistTotal} ${X('documents ready','दस्तावेज़ तैयार')}</p><button class="btn danger sm" onclick="delItem('reports','${r.id}')">${X('Delete','हटाएं')}</button></div>`).join('')||`<div class="card mu">${X('No reports yet. Plan a visit and save one.','अभी कोई रिपोर्ट नहीं। विजिट प्लान करके सहेजें।')}</div>`}</section>
  <section><h2>${X('Reminders','रिमाइंडर')}</h2><div class="card"><input id="rt" maxlength="120" placeholder="${X('e.g. Call hospital desk','जैसे: अस्पताल डेस्क को कॉल')}"><div class="row" style="margin-top:.5rem"><select id="rc" style="flex:1"><option value="document">${X('Documents','दस्तावेज़')}</option><option value="appointment">${X('Appointment','अपॉइंटमेंट')}</option><option value="hospital_call">${X('Hospital call','अस्पताल कॉल')}</option><option value="medicine">${X('Medicine','दवा')}</option></select><input id="rd" type="date" style="flex:1" value="${new Date().toISOString().slice(0,10)}"><button class="btn sm" onclick="newRem()">${X('Add','जोड़ें')}</button></div></div>
  ${rem.map(r=>`<label class="ck ${r.completed?'on':''}"><input type="checkbox" ${r.completed?'checked':''} onchange="store.upd('reminders','${r.id}',{completed:this.checked}).then(vMe)"><span><b>${esc(r.title)}</b><br><span class="mu">${esc(r.dueDate)} · ${esc(r.category)}</span></span><a style="margin-left:auto;color:var(--rd)" onclick="event.preventDefault();delItem('reminders','${r.id}')">✕</a></label>`).join('')}</section></div>`}

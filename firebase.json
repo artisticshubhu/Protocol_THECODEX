@@ -29,7 +29,7 @@
   },
   "auth": {
     "providers": {
-      "anonymous": true,
+      "anonymous": false,
       "emailPassword": true,
       "googleSignIn": {
         "oAuthBrandDisplayName": "Ayushman Visit Readiness",
